@@ -6,6 +6,7 @@ import {
   giveItem,
   holdings,
   isOffered,
+  type Player,
   readValue,
   releaseItem,
   type Seat,
@@ -25,10 +26,13 @@ import { trayFor } from './Home.tsx'
 import { newId } from './newId.ts'
 import { go, goInstead } from './route.ts'
 import { LOAD_FAILED } from './useLoaded.ts'
+import { list } from './when.ts'
 
 interface StepProps {
   pack: GamePack
   state: GameState
+  /** The game as it was in its last pause, if there is one. */
+  last: GameState | undefined
   change: (edit: (state: GameState) => GameState) => void
   next: () => void
 }
@@ -36,14 +40,16 @@ interface StepProps {
 /** Pausing: step 0 is the players, then the pack's steps in order, then a last look. */
 export function PauseGame({ store, gameId, step }: { store: Store; gameId: string; step: number }) {
   const [draft, setDraft] = useState<Draft>()
+  const [last, setLast] = useState<GameState>()
   const [error, setError] = useState('')
   // Quick taps arrive before React renders again, so each edit starts from here, not from the rendered draft.
   const latest = useRef<Draft>(undefined)
 
   useEffect(() => {
-    store.draft(gameId).then(
-      (saved) => {
+    Promise.all([store.draft(gameId), store.history(gameId)]).then(
+      ([saved, pauses]) => {
         if (!saved) return goInstead()
+        setLast(pauses[0]?.state)
         latest.current = saved
         setDraft(saved)
       },
@@ -71,7 +77,7 @@ export function PauseGame({ store, gameId, step }: { store: Store; gameId: strin
   const pack = findGame(draft?.pack)
   if (!draft || !pack) return error ? <Problem>{error}</Problem> : null
 
-  const shared = { pack, state: draft.state, change, next: () => open(step + 1) }
+  const shared = { pack, state: draft.state, last, change, next: () => open(step + 1) }
   const current = pack.steps[step - 1]
   const finish = async () => {
     try {
@@ -222,10 +228,18 @@ function useEachPlayer(state: GameState, next: () => void) {
   }
 }
 
-function Place({ pack, state, change, next, step }: StepProps & { step: Step & { type: 'place' } }) {
+const isAsLastTime = (last: GameState | undefined, player: Player, attribute: string) => {
+  const before = last?.players.find((other) => other.id === player.id)?.attributes[attribute]
+  return before !== undefined && before === player.attributes[attribute]
+}
+
+function Place({ pack, state, last, change, next, step }: StepProps & { step: Step & { type: 'place' } }) {
   const { player, following, pick, forward } = useEachPlayer(state, next)
   const [splitting, setSplitting] = useState<number>()
   const placed = player.attributes[step.attribute]
+  // Opens where the pawn was last time, and stays put while this player's square is being chosen.
+  const lastPlace = last?.players.find((other) => other.id === player.id)?.attributes[step.attribute]
+  const start = pack.board.squares.findIndex((square) => square.spots.some((spot) => spot === lastPlace))
   const put = (spot: string) => {
     change((now) => answer(now, player.id, step.attribute, spot))
     setSplitting(undefined)
@@ -246,9 +260,10 @@ function Place({ pack, state, change, next, step }: StepProps & { step: Step & {
         </h1>
         <p className="soft" role="status">
           {options.find((option) => option.id === placed)?.label ?? 'Deslize até a casa e toque nela.'}
+          {isAsLastTime(last, player, step.attribute) && ', como na última pausa'}
         </p>
       </header>
-      <Board pack={pack} state={state} showPawns onPick={tap} />
+      <Board pack={pack} state={state} showPawns start={Math.max(start, 0)} onPick={tap} />
       <PlayerTabs pack={pack} players={state.players} current={player.id} onPick={pick} />
       <div className="bottom">
         <button type="button" className="main" onClick={forward}>
@@ -330,7 +345,7 @@ function Items({ pack, state, change, next, step }: StepProps & { step: Step & {
   )
 }
 
-function ItemSheet(props: Omit<StepProps, 'next'> & { item: Item; owner: string; onClose: () => void }) {
+function ItemSheet(props: Omit<StepProps, 'next' | 'last'> & { item: Item; owner: string; onClose: () => void }) {
   const { pack, state, change, item, owner, onClose } = props
   const set = (attribute: string, value: string | boolean) => change((now) => setItem(now, item.id, attribute, value))
   return (
@@ -397,7 +412,7 @@ function ItemSheet(props: Omit<StepProps, 'next'> & { item: Item; owner: string;
   )
 }
 
-function Count({ pack, state, change, next, step }: StepProps & { step: Step & { type: 'count' } }) {
+function Count({ pack, state, last, change, next, step }: StepProps & { step: Step & { type: 'count' } }) {
   const { player, following, pick, forward } = useEachPlayer(state, next)
   const [tapped, setTapped] = useState<Record<string, number[]>>({})
   const [typing, setTyping] = useState(false)
@@ -415,6 +430,14 @@ function Count({ pack, state, change, next, step }: StepProps & { step: Step & {
         {player.name}: {step.ask}
       </h1>
       <output className="total">{money(total)}</output>
+      {last && (
+        <div className="since">
+          {isAsLastTime(last, player, attribute.id) && <span className="soft">Como na última pausa.</span>}
+          <button type="button" className="link" disabled={!total} onClick={() => set(0, [])}>
+            Contar do zero
+          </button>
+        </div>
+      )}
       <div className="notes">
         {attribute.bills.map(({ value, image }) => {
           const count = mine.filter((note) => note === value).length
@@ -481,14 +504,16 @@ function inPortuguese(pack: GamePack, state: GameState, warning: Warning): strin
     const broken = item && attributesOf(pack, item).find((attribute) => attribute.rule)
     return `${item?.label}: ${broken?.label.toLowerCase()} ${broken?.rule}.`
   }
-  const name = state.players.find((player) => player.id === warning.player)?.name
   const attribute = pack.playerAttributes.find((other) => other.id === warning.attribute)
-  return `${name}: falta marcar ${attribute?.label.toLowerCase()}.`
+  const nameOf = (id: string) => state.players.find((player) => player.id === id)?.name ?? ''
+  if (warning.kind === 'unchanged')
+    return `${attribute?.label} igual à última pausa: ${list(warning.players.map(nameOf))}.`
+  return `${nameOf(warning.player)}: falta marcar ${attribute?.label.toLowerCase()}.`
 }
 
-function LastLook({ pack, state, change, next }: StepProps) {
+function LastLook({ pack, state, last, change, next }: StepProps) {
   const [asking, setAsking] = useState(false)
-  const doubts = warnings(pack, state)
+  const doubts = warnings(pack, state, last)
   const counted = pack.playerAttributes.filter((attribute) => attribute.type === 'number')
   return (
     <>

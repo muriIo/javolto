@@ -56,7 +56,6 @@ describe('whose things are whose', () => {
     engine.releaseItem(before, 'leblon')
     engine.answer(before, 'ana', 'money', 10)
     engine.setPlayers(before, [bruno])
-    engine.pauseAgain(monopoly, before)
     expect(before).toEqual(copy)
   })
 })
@@ -98,23 +97,44 @@ describe('changing who is playing', () => {
 })
 
 describe('pausing the same game again', () => {
-  it('keeps players, properties, houses and mortgages, but asks for pawns and money again', () => {
-    let state = give(table(), 'ana', 'leblon')
-    state = engine.setItem(state, 'leblon', 'mortgaged', true)
-    state = engine.answer(engine.answer(state, 'ana', 'money', 90), 'ana', 'square', 'go')
-    state = { ...state, turn: 'bruno', note: 'Ana deve 50 para Bruno' }
-    expect(engine.pauseAgain(monopoly, state)).toEqual({
-      players: [ana, bruno, carla].map((player) => ({ ...player, attributes: {} })),
-      turn: 'bruno',
-      items: { leblon: { owner: 'ana', attributes: { mortgaged: true } } },
-      note: '',
-    })
+  const last = () => {
+    const placed = engine.answer(engine.answer(engine.newGame([ana, bruno]), 'ana', 'square', 'go'), 'ana', 'money', 90)
+    return engine.answer(engine.answer(placed, 'bruno', 'square', 'leblon'), 'bruno', 'money', 640)
+  }
+
+  it('asks about money and pawns still exactly as last time, naming the players', () => {
+    const state = engine.answer(last(), 'ana', 'square', 'ipanema')
+    expect(engine.warnings(monopoly, state, last())).toEqual([
+      { kind: 'unchanged', attribute: 'square', players: ['bruno'] },
+      { kind: 'unchanged', attribute: 'money', players: ['ana', 'bruno'] },
+    ])
   })
 
-  it('keeps player details that do not change every time', () => {
+  it('has nothing to ask once everything was counted again', () => {
+    let state = engine.answer(engine.answer(last(), 'ana', 'square', 'ipanema'), 'ana', 'money', 0)
+    state = engine.answer(engine.answer(state, 'bruno', 'square', 'go'), 'bruno', 'money', 90)
+    expect(engine.warnings(monopoly, state, last())).toEqual([])
+  })
+
+  it('has nothing to compare for a player who has just joined', () => {
+    const joined = engine.answer(engine.setPlayers(last(), [carla]), 'carla', 'money', 90)
+    expect(engine.warnings(monopoly, joined, last())).toEqual([
+      { kind: 'unanswered', player: 'carla', attribute: 'square' },
+    ])
+  })
+
+  it('does not ask about something skipped both times twice', () => {
+    const skipped = engine.newGame([ana])
+    expect(engine.warnings(monopoly, skipped, skipped).map((warning) => warning.kind)).toEqual([
+      'unanswered',
+      'unanswered',
+    ])
+  })
+
+  it('does not ask about player details that rarely change', () => {
     const pack = { ...monopoly, playerAttributes: [{ id: 'colour', label: 'Cor', type: 'yesNo' as const }] }
-    const state = engine.answer(table(), 'ana', 'colour', true)
-    expect(engine.pauseAgain(pack, state).players[0]?.attributes).toEqual({ colour: true })
+    const state = engine.answer(engine.newGame([ana]), 'ana', 'colour', true)
+    expect(engine.warnings(pack, state, state)).toEqual([])
   })
 })
 

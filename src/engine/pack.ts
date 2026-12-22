@@ -46,7 +46,7 @@ export type Value = number | boolean | string
 interface AttributeBase {
   id: string
   label: string
-  /** Different every time you stop, so it is never carried over from the last pause. */
+  /** Different almost every time you stop, so the app asks if it is still the same as in the last pause. */
   askAgain?: true
   /** Only makes sense when one player owns the item's whole group and nothing in it has this yes/no set. */
   needsWholeGroupWithout?: string

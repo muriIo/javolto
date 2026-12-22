@@ -31,16 +31,6 @@ export function newGame(seats: Seat[]): GameState {
 
 const firstOf = (seats: Seat[]) => seats[0]?.id ?? ''
 
-/** The starting point for pausing a game that was paused before. */
-export function pauseAgain(pack: GamePack, state: GameState): GameState {
-  const kept = pack.playerAttributes.filter((attribute) => !attribute.askAgain).map((attribute) => attribute.id)
-  const players = state.players.map((player) => ({
-    ...player,
-    attributes: Object.fromEntries(Object.entries(player.attributes).filter(([id]) => kept.includes(id))),
-  }))
-  return { ...state, players, note: '' }
-}
-
 /** Changes who is playing. Whoever leaves gives everything back. */
 export function setPlayers(state: GameState, seats: Seat[]): GameState {
   const before = new Map(state.players.map((player) => [player.id, player.attributes]))
@@ -136,9 +126,25 @@ export type Warning =
   | { kind: 'overSupply'; supply: string; used: number }
   | { kind: 'groupRule'; item: string }
   | { kind: 'unanswered'; player: string; attribute: string }
+  | { kind: 'unchanged'; attribute: string; players: string[] }
 
-/** Things to ask about. They never stop anyone: house rules exist. */
-export function warnings(pack: GamePack, state: GameState): Warning[] {
+/** What starts as it was in the last pause and is still the same, though it changes every time. */
+function unchanged(pack: GamePack, state: GameState, last: GameState): Warning[] {
+  const before = new Map(last.players.map((player) => [player.id, player.attributes]))
+  return pack.playerAttributes
+    .filter((attribute) => attribute.askAgain)
+    .map(({ id }) => ({
+      kind: 'unchanged' as const,
+      attribute: id,
+      players: state.players
+        .filter(({ id: player, attributes }) => id in attributes && attributes[id] === before.get(player)?.[id])
+        .map((player) => player.id),
+    }))
+    .filter(({ players }) => players.length > 0)
+}
+
+/** Things to ask about. They never stop anyone: house rules exist. `last` is the game's last pause, if any. */
+export function warnings(pack: GamePack, state: GameState, last?: GameState): Warning[] {
   const total = used(pack, state)
   return [
     ...state.players.flatMap((player) =>
@@ -146,6 +152,7 @@ export function warnings(pack: GamePack, state: GameState): Warning[] {
         .filter((attribute) => player.attributes[attribute.id] === undefined)
         .map((attribute) => ({ kind: 'unanswered' as const, player: player.id, attribute: attribute.id })),
     ),
+    ...(last ? unchanged(pack, state, last) : []),
     ...pack.supplies
       .filter((supply) => (total[supply.id] ?? 0) > supply.count)
       .map((supply) => ({ kind: 'overSupply' as const, supply: supply.id, used: total[supply.id] ?? 0 })),

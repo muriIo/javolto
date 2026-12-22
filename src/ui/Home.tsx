@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { type GameState, newGame, pauseAgain } from '../engine/game.ts'
+import { type GameState, newGame } from '../engine/game.ts'
 import type { GamePack } from '../engine/pack.ts'
 import { findGame, games } from '../games/index.ts'
 import type { Draft, Pause } from '../storage/store.ts'
@@ -88,11 +88,7 @@ export function Home({ store }: { store: Store }) {
                 Continuar a partida
               </button>
               {!drafts.some((draft) => draft.gameId === pause.gameId) && (
-                <button
-                  type="button"
-                  className="second"
-                  onClick={() => start(pack, pause.gameId, pauseAgain(pack, pause.state))}
-                >
+                <button type="button" className="second" onClick={() => start(pack, pause.gameId, pause.state)}>
                   Pausar de novo
                 </button>
               )}
