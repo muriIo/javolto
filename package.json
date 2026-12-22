@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.19.0",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
@@ -13,7 +16,7 @@
     "test:app": "vite build && playwright test",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "check": "pnpm lint && tsc --noEmit && pnpm test",
+    "check": "biome check . && tsc --noEmit && vitest run",
     "test:app:windows": "scripts/test-app-on-windows.sh"
   },
   "dependencies": {
