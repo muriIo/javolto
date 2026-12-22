@@ -44,7 +44,7 @@ Research 01 listed 8 building blocks. Most turned out to be the same thing, so t
 
 ## Sketch: Monopoly
 
-Illustrative. We use the classic Hasbro edition sold in Brazil: 2–6 players, Brazilian streets (Rua Oscar Freire costs 400), "Ponto de Partida" as the first square, and the Monopoly money symbol instead of R$. The other names and prices, and the banknote values below, still have to be checked against photos of the board, deeds and notes.
+Illustrative. We use the classic Hasbro edition sold in Brazil: 2–6 players, Brazilian streets (Rua Oscar Freire costs 400), "Ponto de Partida" as the first square, and the Monopoly money symbol instead of R$. The banknote values are confirmed by the money scan, and the squares are listed below.
 
 ```ts
 export const monopoly = {
@@ -87,3 +87,16 @@ export const monopoly = {
 ```
 
 War uses the same shape: one `territory` item kind with an `armies` number, grouped by continent.
+
+### The 40 squares
+
+Read from the scan of our own board, in playing order.
+
+| Side | Squares |
+|---|---|
+| Bottom, right to left | Ponto de Partida (receba 200) · Avenida Sumaré 60 · Cofre · Praça da Sé 60 · Imposto de Renda (pague 200) · Estação de Metrô Maracanã 200 · Rua 25 de Março 100 · Sorte · Avenida São João 100 · Avenida Paulista 120 |
+| Left, bottom to top | Prisão / Apenas Visitante · Avenida Vieira Souto 140 · Companhia Elétrica 150 · Niterói 140 · Avenida Atlântica 160 · Estação de Metrô Carioca 200 · Avenida Presidente Juscelino Kubitschek 180 · Cofre · Avenida Engenheiro Luís Carlos Berrini 180 · Avenida Brigadeiro Faria Lima 200 |
+| Top, left to right | Estacionamento Grátis · Ipanema 220 · Sorte · Leblon 220 · Copacabana 240 · Estação de Metrô Consolação 200 · Avenida Cidade Jardim 260 · Pacaembu 260 · Companhia de Distribuição de Água 150 · Ibirapuera 280 |
+| Right, top to bottom | Vá para a Prisão · Barra da Tijuca 300 · Jardim Botânico 300 · Cofre · Lagoa Rodrigo de Freitas 320 · Estação de Metrô República 200 · Sorte · Avenida Morumbi 350 · Taxa de Riqueza (pague 100) · Rua Oscar Freire 400 |
+
+Colour groups, in playing order: brown 2, light blue 3, pink 3, orange 3, red 3, yellow 3, green 3, dark blue 2.
