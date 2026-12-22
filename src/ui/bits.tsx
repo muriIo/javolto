@@ -29,7 +29,7 @@ export function Tray({
   onBack,
 }: {
   parts: { label: string; full: boolean; current?: boolean; step?: number }[]
-  onOpen?: ((step: number) => void) | undefined
+  onOpen?: (step: number) => void
   onBack?: () => void
 }) {
   return (

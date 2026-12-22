@@ -97,8 +97,8 @@ export function PauseGame({ store, gameId, step }: { store: Store; gameId: strin
   return (
     <main className="screen">
       <Tray
-        parts={trayFor(pack, draft, last).map((part) => ({ ...part, current: part.step === step }))}
-        onOpen={draft.state.players.every((player) => player.name.trim()) ? open : undefined}
+        parts={step > 0 ? trayFor(pack, draft, last).map((part) => ({ ...part, current: part.step === step })) : []}
+        onOpen={open}
         onBack={() => (step > 0 ? open(step - 1) : goInstead())}
       />
       {error && <Problem>{error}</Problem>}
