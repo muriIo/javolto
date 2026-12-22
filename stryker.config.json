@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "mutate": ["src/engine/**/*.ts", "src/storage/**/*.ts", "src/games/checkPack.ts", "!src/**/*.test.ts"],
+  "ignorePatterns": ["assets-source", "docs", "scripts", "dist"],
+  "reporters": ["clear-text", "progress", "html"],
+  "thresholds": { "high": 100, "low": 100, "break": 100 },
+  "concurrency": 6
+}
