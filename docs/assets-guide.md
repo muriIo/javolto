@@ -14,19 +14,46 @@ Only the pawns need scanning. The rest is simple enough to build from measuremen
 |---|---|---|---|
 | 1 | Pawns | Scanned | 3D scan, below |
 | 2 | Banknotes, one per value | Flat photo on a thin sheet that can bend and stack | Flat photo, below |
-| 3 | Houses, hotels, dice | Built by the agent in code | Measure with a ruler; one photo of each |
-| 4 | Board: whole, plus each side close up | Not shown as is; reference for names, order and colours | 5 photos from straight above |
-| 5 | Title deeds, front | Not shown as is; reference for names, groups and prices | Several per photo, readable |
+| 3 | Houses, hotels, dice | Built by the agent in code | Houses and hotels done; dice: measure with a ruler, one photo |
+| 4 | Board | Shown as is: you tap a property on it to set its owner, buildings and mortgage | Done: scanned |
+| 5 | Title deeds | Not needed: the board has every name, colour and price | – |
 | 6 | Player avatars | Stay flat | Drawings, below |
 | 7 | Sounds: banknotes, a pawn landing, dice, the box closing | – | 2–3 recordings of each, below |
 | 8 | App icon | – | Later, once the look is settled |
 
+## What we have now
+
+Good enough to build the app. The stand-ins get replaced later, one at a time, keeping the same file name where the format stays the same.
+
+| In `assets/monopoly/` | Made from | State |
+|---|---|---|
+| `board.webp` | Board scan, seen from straight above | Final, unless the smudged GRÁTIS and VISITANTE in the corners bother you |
+| `note-*.webp`, 7 values | Money scan | Final, except the 20 and 50, which are slightly wavy where the paper curled |
+| `card-jail-free-*.webp`, `card-back-*.webp` | Photos; `chest` is Cofre, `chance` is Sorte | Final |
+| `pawn-*.webp`, 8 pawns | Cut out of one photo by hand-traced outlines | **Stand-ins:** flat, one side only. The hat is seen from above |
+| `house.glb`, `hotel.glb` | Built in code from the photo | **Stand-ins:** length and height measured, depth estimated |
+
+To rebuild them: `uv run scripts/assets/monopoly.py`. The corner and outline positions in that script belong to these exact photos, so measure them again after replacing a source file.
+
+The original HEIC photos are not in the repository, because they record where they were taken. Git ignores them. Rebuilding the cards and pawns needs a computer that has them.
+
+### Real sizes
+
+Draw the pieces to the same scale as the board. On the full-board view that makes the pawns too small to recognise, so that view needs a marker, such as the pawn in a circle.
+
+| Piece | Length × height |
+|---|---|
+| Board | 51 × 51 cm (measured) |
+| House | 1 × 0.8 cm (measured) |
+| Hotel | 2 × 1.3 cm (measured) |
+| Pawns, judged from the photo | cat 1.9 × 1.9 · dog 2.2 × 1.5 · hat 1.7 × 1.8 · car 2.8 × 1.1 · sack 1.8 × 1.9 · penguin 1.3 × 2.2 · thimble 1.4 × 1.8 · duck 2.0 × 1.8 cm |
+
 ## Order of work
 
-1. **Board and title deeds (4, 5).** The Monopoly pack can't be written without them.
+1. **Start the app** with the files above.
 2. **One pawn, start to finish.** Pick the chunkiest one, with no thin parts. This proves the method before you spend time on the rest.
 3. Look at it together on both phones, then decide.
-4. The other pawns, banknotes, measurements and sounds.
+4. The other pawns and sounds.
 
 ## How to scan a pawn (1)
 
@@ -56,7 +83,7 @@ Only the pawns need scanning. The rest is simple enough to build from measuremen
 3. Shrinks the file with glTF Transform. Target: under 300 KB per pawn, to be checked on real phones.
 4. Shows it in the app with Three.js. Live 3D is for a few big moments, such as choosing or placing a pawn. Lists use still pictures made from the same model, so older phones stay fast.
 
-## How to photograph flat things (2, 4, 5)
+## How to photograph flat things (2, cards)
 
 1. Use even daylight, with no flash and no shadow from the phone.
 2. Lay the item flat on plain paper of a contrasting colour, and shoot from straight above.
@@ -74,3 +101,5 @@ Use the phone's voice recorder in a quiet room with soft furniture, about 20 cm 
 ## Where to put them
 
 Put them in `assets-source/monopoly/`, with simple names such as `pawn-car.glb`, `note-500.jpg` and `sound-dice-1.m4a`. Keep the many photos taken for each scan on your computer, not in the repository: they are huge, and only the exported model is needed.
+
+Phone photos also record where they were taken. The files in `assets/` don't carry that, but the originals do, so never commit them.
