@@ -4,6 +4,7 @@
 
 node_modules/
 dist/
+.vercel/
 reports/
 .stryker-tmp/
 test-results/
