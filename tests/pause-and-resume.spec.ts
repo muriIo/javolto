@@ -1,0 +1,52 @@
+import { expect, test } from './browser.ts'
+
+test('a game paused tonight can be set up again later, with no internet', async ({ context, page }) => {
+  await page.goto('/')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  const tap = (name: string | RegExp) => page.getByRole('button', { name, exact: true }).click()
+
+  await tap('Pausar uma partida')
+  await page.getByPlaceholder('Nome').first().fill('Ana')
+  await page.getByPlaceholder('Nome').last().fill('Bruno')
+  await page.getByRole('button', { name: 'É a vez' }).last().click()
+  await tap('Continuar')
+
+  await tap('Leblon')
+  await tap('Próximo: Bruno')
+  await tap('Prisão')
+  await tap('Na prisão')
+  await tap('Guardei os peões')
+
+  await tap('Leblon')
+  await tap('Leblon, Ana')
+  await tap('Hipoteca')
+  await tap('Pronto')
+  await tap('Guardei títulos e casas')
+
+  await tap('Nota de 500')
+  await tap('Nota de 100')
+  await tap('Próximo: Bruno')
+  await tap('Digitar o total')
+  await page.getByLabel('Total', { exact: true }).fill('640')
+  await tap('Pronto')
+  await tap('Guardei o dinheiro')
+  await tap('Fechar a caixa')
+  await expect(page.getByRole('heading', { name: 'Monopoly pausado' })).toBeVisible()
+
+  await page.close()
+  await context.setOffline(true)
+  const later = await context.newPage()
+  await later.goto('/')
+  await later.getByRole('button', { name: 'Continuar a partida' }).click()
+  await later.getByRole('button', { name: 'Montar a mesa' }).click()
+  await expect(later.getByRole('img', { name: 'Leblon, Ana, Hipoteca, peão de Ana' })).toBeAttached()
+  await expect(later.getByRole('img', { name: 'Prisão, peão de Bruno' })).toBeAttached()
+
+  await later.getByRole('button', { name: 'Está montado' }).click()
+  await expect(later.getByRole('heading', { name: 'Ana, pegue 600' })).toBeVisible()
+  await expect(later.getByRole('img', { name: '1 de 500' })).toBeVisible()
+  await later.getByRole('button', { name: /Agora: Bruno/ }).click()
+  await expect(later.getByRole('heading', { name: 'Bruno, pegue 640' })).toBeVisible()
+  await later.getByRole('button', { name: 'Todo mundo pegou tudo' }).click()
+  await expect(later.getByRole('heading', { name: 'É a vez de Bruno' })).toBeVisible()
+})
