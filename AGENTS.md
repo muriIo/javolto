@@ -19,6 +19,8 @@ A mobile-first web app that saves a physical board game so it can be set up agai
 | `pnpm test:app` | Whole-app test in Playwright's Chromium |
 | `pnpm test:app:windows` | The same test from WSL, in the Chrome installed on Windows. Use this on Murilo's computer |
 
+Pushing to `main` publishes the app to https://javolto.cruz.dev.br, so push only when Murilo asks. Never change that address: the saves on the phones belong to it (ADR-0006).
+
 ## Where things are
 
 - `src/engine/`: the pack format (`pack.ts`) and the rules that read it (`game.ts`). No React, browser or game names.
