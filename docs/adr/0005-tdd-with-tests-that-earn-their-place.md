@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # TDD, with only tests that can catch a real mistake

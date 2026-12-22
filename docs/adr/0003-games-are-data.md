@@ -1,5 +1,5 @@
 ---
-status: proposed
+status: accepted
 ---
 
 # Games are data, read by one generic engine
