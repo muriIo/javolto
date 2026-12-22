@@ -42,6 +42,10 @@ Research 01 listed 8 building blocks. Most turned out to be the same thing, so t
 4. **Decks are not saved.** The pause steps say to keep the draw and discard piles separate, with an elastic band.
 5. **Checks warn, never block.** "33 casas no tabuleiro, mas a caixa só tem 32. Confere?" House rules exist, and nobody wants to be stuck at midnight.
 
+## Update: Monopoly gets a board screen
+
+The [storyboard](../storyboard/index.html) now sets owner, houses and mortgage by tapping the real board, instead of a generic list. The saved state doesn't change. The pack gains a board picture and the position of each square on it, which is still plain data, so [ADR-0003](../adr/0003-games-are-data.md) holds. Catan's board could later use the same screen with different positions.
+
 ## Sketch: Monopoly
 
 Illustrative. We use the classic Hasbro edition sold in Brazil: 2–6 players, Brazilian streets (Rua Oscar Freire costs 400), "Ponto de Partida" as the first square, and the Monopoly money symbol instead of R$. The banknote values are confirmed by the money scan, and the squares are listed below.

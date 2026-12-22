@@ -27,11 +27,31 @@ article p{font-size:16px}article .play{border-top:2px solid var(--y);padding-top
 .tray,.tabs{flex:none}.tray{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--k);border-radius:8px;overflow:hidden;font-size:13px;text-align:center}
 .tray span{padding:7px 0;border-left:1.5px solid var(--k)}.tray span:first-child{border:0}.tray .in1{background:var(--y);font-weight:600}
 .tabs{display:flex;gap:6px}.tabs span{flex:1;text-align:center;padding:9px 0;border:1.5px solid #c9cad0;border-radius:99px}.tabs .on{background:var(--k);color:#fff;border-color:var(--k);font-weight:600}
-.deeds{display:grid;gap:4px}.deeds div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.d{height:28px;border:1.5px solid #c9cad0;border-top:7px solid var(--c);border-radius:4px;font-size:13px;line-height:18px;text-align:center;color:#55565c}
-.d.on{background:var(--y);border-color:var(--k);border-top-color:var(--c);color:var(--k);font-weight:600}.d.flip{background:repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)}.d.gone{opacity:.28}
+.hero a{color:inherit;font-weight:600}
+.map{position:relative;flex:none;align-self:center;width:186px;margin:7px;aspect-ratio:1;background:url(../../assets/monopoly/board.webp) 0 0/100% 100%}
+.f .map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;margin:0}
+.strip{flex:none;display:flex;margin:0 -16px;overflow-x:auto;background:#1f3b32;scrollbar-width:none;overscroll-behavior-x:contain}.strip.fix{overflow:hidden}
+.sq{all:unset;box-sizing:border-box;position:relative;flex:none;cursor:pointer;display:block;height:calc(var(--s)*.1333 + var(--t,24px))}
+.sq:focus-visible{outline:3px solid #ffcf24;outline-offset:-3px}
+.sq .pic{position:absolute;inset:0 0 var(--t,24px);overflow:hidden;background:#dfe9dd}
+.sq .pic i{position:absolute;width:var(--s);height:var(--s);background:url(../../assets/monopoly/board.webp) 0 0/100% 100%}
+.sq .own{position:absolute;inset:auto 2px 2px;height:20px;border-radius:0 0 7px 7px;color:#fff;font-size:13px;line-height:20px;font-weight:600;text-align:center}
+.sq .pawn{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);filter:drop-shadow(3px 4px 2px #0006)}
+.sq .hs{position:absolute;top:5px;left:0;right:0;display:flex;justify-content:center;gap:2px}.f .sq .hs svg{width:19px;margin:0;flex:none}
+.sq.mort .pic i{filter:grayscale(1) brightness(.72)}
+.stamp{position:absolute;left:50%;top:59%;transform:translate(-50%,-50%) rotate(-36deg);font:700 calc(var(--s)*.0185)/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#c8180c;background:#fffffff0;border:.13em solid #c8180c;border-radius:.2em;padding:.16em .28em .2em;white-space:nowrap}
+.who{display:flex;gap:6px;flex:none}.who button,.who span{all:unset;box-sizing:border-box;flex:1;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border:2px solid #c9cad0;border-radius:12px;font-weight:600}
+.who button{cursor:pointer}.who button:focus-visible{outline:3px solid #ffcf24}.who .on{background:var(--p);border-color:var(--p);color:#fff}
+.who img,.ph img{width:26px;height:26px;object-fit:contain}.ph:has(img){border-style:solid;border-color:#c9cad0}
+.titles{display:flex;gap:5px;--s:640px;--t:0px}.titles .sq{cursor:default}
+.f{position:relative}.sheet button,.sheet .go{font:inherit;font-weight:600}.sheet button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;text-align:center}
+.sheet .go{margin:0}.sheet button.go{background:var(--k);color:#fff;border-radius:14px;padding:12px;font-weight:600}.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet .opt{border:2px solid var(--k);border-radius:12px;padding:10px;font-weight:600;text-align:center}.sheet .opt.hip{color:#c8180c;border-color:#c8180c}.sheet .opt.hip.on{background:#c8180c;color:#fff}
+.sheet button:focus-visible{outline:3px solid #ffcf24;outline-offset:2px}
+.sheet.over{position:absolute;inset:auto 0 0;margin:0}.sheet .line{display:flex;justify-content:space-between;align-items:center;gap:10px}.step button b{cursor:pointer}
+.live .f{box-shadow:0 0 0 5px var(--y)}
 .step{display:flex;gap:14px;align-items:center;font-weight:600}.step b{width:34px;height:34px;border:2px solid var(--k);border-radius:50%;display:grid;place-items:center;font-size:20px}
-.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.n{border:2px solid var(--k);border-radius:6px;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-weight:600;font-size:18px}.n i{font-style:normal;font-size:14px;background:var(--y);border-radius:99px;padding:1px 9px}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.n{position:relative}.n img{display:block;width:100%;border-radius:3px;box-shadow:0 1px 3px #0006}.n b{position:absolute;right:-3px;top:-5px;font-size:14px;background:var(--k);color:#fff;border-radius:99px;padding:1px 9px}
 .big{font:700 52px/1 "Barlow Condensed",sans-serif;text-align:center}
 .f svg{display:block;width:100%;height:auto;margin:auto}.sheet{margin:auto -16px -16px;border-top:3px solid var(--k);border-radius:22px 22px 0 0;padding:20px 16px 16px;background:#fff;display:grid;gap:12px}.dim{opacity:.25;display:grid;gap:10px}
 ol,ul{padding-left:1.2em;margin:16px 0 0;max-width:70ch}li{margin-bottom:12px}
@@ -41,7 +61,7 @@ ol,ul{padding-left:1.2em;margin:16px 0 0;max-width:70ch}li{margin-bottom:12px}
 <header class="band hero"><div class="in"><div>
 <h1>Pack the box, and the game saves itself</h1>
 <p>The screens follow the order you clear the table. Each step ends with one thing going back into the box, so nobody fills in a form and then tidies up. Resuming does the same in reverse.</p>
-<p>These are rough wireframes to test the flow. They don’t show the final look. The game shown is made up, and labels such as “Nome da rua” stand in for names we still need from your photos.</p>
+<p>These are rough wireframes to test the flow. They don’t show the final look. The board, pawns and notes are yours; the game shown is made up. <a href="#live">The property screen works</a>, so try it on your phone.</p>
 </div>
 <svg viewBox="0 0 420 260" role="img" aria-label="A shop-door sign reading Já volto, hanging from a hook"><path d="M210 22 70 98M210 22l140 76" stroke="#161618" stroke-width="4" fill="none"/><circle cx="210" cy="20" r="9" fill="#d92d20"/><rect x="38" y="104" width="352" height="142" rx="14" fill="#161618" opacity=".22"/><rect x="30" y="94" width="352" height="142" rx="14" fill="#fff" stroke="#161618" stroke-width="5"/><circle cx="70" cy="110" r="5"/><circle cx="350" cy="110" r="5"/><text x="206" y="196" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="92" fill="#d92d20">JÁ VOLTO</text></svg>
 </div></header>
@@ -59,24 +79,25 @@ ol,ul{padding-left:1.2em;margin:16px 0 0;max-width:70ch}li{margin-bottom:12px}
 <section class="band" style="padding-top:0"><div class="in"><h2>Pausing</h2><div class="board">
 
 <article><div class="f" lang="pt-BR"><div data-tray=""></div><h4>Quem está jogando?</h4><small>Coloque na ordem das jogadas. Toque em quem joga agora.</small>
-<div class="row on"><span class="ph">peão</span><b>Ana</b><span>É a vez</span></div><div class="row"><span class="ph">peão</span><b>Bruno</b><span>≡</span></div><div class="row"><span class="ph">peão</span><b>Carla</b><span>≡</span></div><div class="row"><span class="ph">+</span><span>Adicionar jogador</span></div><div class="go">Continuar</div></div>
-<h3>Who, in what order, whose turn</h3><p>Asked first, because whose turn it was is the first thing people forget. Names are remembered for next time. The wording never depends on a player’s gender.</p></article>
+<div class="row on"><span class="ph"><img src="../../assets/monopoly/pawn-cat.webp" alt=""></span><b>Ana</b><span>É a vez</span></div><div class="row"><span class="ph"><img src="../../assets/monopoly/pawn-dog.webp" alt=""></span><b>Bruno</b><span>≡</span></div><div class="row"><span class="ph"><img src="../../assets/monopoly/pawn-penguin.webp" alt=""></span><b>Carla</b><span>≡</span></div><div class="row"><span class="ph">+</span><span>Adicionar jogador</span></div><div class="go">Continuar</div></div>
+<h3>Who, in what order, whose turn</h3><p>Asked first, because whose turn it was is the first thing people forget. Each player picks their pawn. Names and pawns are remembered for next time. The wording never depends on a player’s gender.</p></article>
 
-<article><div class="f" lang="pt-BR"><div data-tray=""></div><h4>Ana: onde está o peão?</h4><small>Toque num lado do tabuleiro, depois na casa.</small><div data-side></div>
-<div class="row" style="min-height:40px;padding:5px 10px"><span class="ph" style="width:26px;height:26px;border:0;background:#e5862b"></span><span>Nome da rua</span><span></span></div><div class="row on" style="min-height:40px;padding:5px 10px"><span class="ph" style="width:26px;height:26px;border:0;background:#e5862b"></span><b>Nome da rua</b><span>Ana</span></div><div class="row" style="min-height:40px;padding:5px 10px"><span class="ph" style="width:26px;height:26px">?</span><span>Sorte</span><span></span></div>
-<div class="go">Próximo: Bruno</div></div>
-<h3>Pawns</h3><p>Two taps per player. Forty tiny squares would be too small to hit, so you pick a side first. Choosing the prison square asks one more thing: “Na prisão ou só de visita?”</p><p class="play">After the last player: “Guarde os peões.” The pawns drop into their part of the box, with sound.</p></article>
+<article><div class="f" lang="pt-BR"><div data-tray=""></div><h4>Ana: onde está o peão?</h4><div data-map="pawn"></div><div data-strip="19,18,17,16" data-pawns="18"></div><div class="go">Próximo: Bruno</div></div>
+<h3>Pawns</h3><p>Tap the small board to jump there, then tap the square. On the full board each square is only as wide as a pencil, so you always choose on the enlarged one. Choosing the prison asks one more thing: “Na prisão ou só de visita?”</p><p class="play">The pawn hops onto the square. After the last player: “Guarde os peões.”</p></article>
 
-<article><div class="f" lang="pt-BR"><div data-tray="1"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana: quais títulos?</h4><small>Toque para marcar. Toque de novo para virar: hipotecado.</small><div class="deeds" data-deeds="ana"></div><div class="row" style="min-height:40px;padding:5px 10px"><span>Saia da prisão</span><span>0</span></div><div class="go">Próximo: Bruno</div></div>
-<h3>Title deeds</h3><p>One player at a time taps everything they hold. Tapping again flips the deed, as you do on the table. Deeds already taken fade for the next player.</p><p class="play">Completing a colour lights up the whole row.</p></article>
+<article class="live" id="live"><div class="f" lang="pt-BR" data-live></div>
+<h3>Properties (try it)</h3><p>Pick a player, then tap what they own. Swipe along the edge, or tap the small board to jump. The strip turns the corner with you, so street names are always upright.</p><p>Tap one of their properties again for houses and mortgage. Tapping it while another player is chosen gives it to them.</p><p class="play">Completing a colour lights up the whole group.</p></article>
 
-<article><div class="f" lang="pt-BR"><div data-tray="12"></div><h4>Ana: o que construiu?</h4><small>Só aparecem os grupos completos.</small><div style="display:grid;gap:9px" data-build></div><div class="go">Guardei as casas</div></div>
-<h3>Houses and hotels</h3><p>Only complete colour groups appear, since nobody can build elsewhere. If there are none, the step is skipped. After four houses, + becomes a hotel.</p><p class="play">Small houses pop up on the street as you tap. Afterwards, fold the board away.</p></article>
+<article><div class="f" lang="pt-BR"><div data-tray="1"></div><h4>O que é de Ana?</h4><div data-map="props"></div><div data-strip="20,19,18,17"></div><div class="sheet over"><h4>Av. Eng. Luís Carlos Berrini</h4><div class="line"><b>2 casas</b><span class="step"><b>−</b>2<b>+</b></span></div><div class="two"><span class="opt hip">Hipotecar</span><span class="opt">Não é de Ana</span></div><div class="go">Pronto</div></div></div>
+<h3>Houses and hotels</h3><p>The same panel holds everything about one property. The house counter only appears when the player owns the whole colour. After four houses, + becomes a hotel.</p><p class="play">Your own little houses pop up on the street as you tap.</p></article>
 
-<article><div class="f" lang="pt-BR"><div class="dim"><div data-tray="12"></div><h4>Ana: o que construiu?</h4><div data-build style="display:grid;gap:9px"></div></div><div class="sheet"><h4>São 33 casas, mas a caixa tem 32</h4><p>Quer dar mais uma olhada?</p><div class="go" style="margin:0">Conferir</div><div class="alt" style="padding:4px">Está certo assim</div></div></div>
+<article><div class="f" lang="pt-BR"><div data-tray="1"></div><h4>O que é de Ana?</h4><div data-map="props"></div><div data-strip="6,5,4,3"></div><div data-who="0"></div><div class="go">Guardei títulos e casas</div></div>
+<h3>Mortgaged</h3><p>The square goes grey with a red HIPOTECA stamp across it. On the small board the stamp would be unreadable, so it becomes a red slash. The owner’s tab stays visible.</p><p class="play">The stamp comes down with a thump.</p></article>
+
+<article><div class="f" lang="pt-BR"><div class="dim"><div data-tray="1"></div><h4>O que é de Ana?</h4><div data-map="props"></div></div><div class="sheet over"><h4>São 33 casas, mas a caixa tem 32</h4><p>Quer dar mais uma olhada?</p><div class="go">Conferir</div><div class="alt" style="padding:4px">Está certo assim</div></div></div>
 <h3>When the numbers don’t add up</h3><p>The app asks, but never blocks. You might use pieces from another box, or your own rules.</p></article>
 
-<article><div class="f" lang="pt-BR"><div data-tray="123"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana: conte o dinheiro</h4><div class="big">1.375</div><div class="notes" data-notes></div><div style="display:flex;justify-content:space-between"><span class="alt">Desfazer</span><span class="alt">Digitar o total</span></div><div class="go">Próximo: Bruno</div></div>
+<article id="money"><div class="f" lang="pt-BR"><div data-tray="123"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana: conte o dinheiro</h4><div class="big">1.375</div><div class="notes" data-notes></div><div style="display:flex;justify-content:space-between"><span class="alt">Desfazer</span><span class="alt">Digitar o total</span></div><div class="go">Próximo: Bruno</div></div>
 <h3>Money</h3><p>Tap a note each time you put one down. Anyone who has already counted can type the total. Only the total is saved.</p><p class="play">Each note lands on the pile with a paper sound, and the total rolls up.</p></article>
 
 <article><div class="f" lang="pt-BR"><div data-tray="1234"></div><h4>Tudo na caixa?</h4><div class="row on"><b>Ana</b><span>1.375<br><small>5 títulos, 5 casas</small></span></div><div class="row"><b>Bruno</b><span>640<br><small>7 títulos, Saia da prisão</small></span></div><div class="row"><b>Carla</b><span>905<br><small>6 títulos</small></span></div><small>Prenda os montes de Sorte e Cofre com um elástico.</small><div class="go">Fechar a caixa</div></div>
@@ -90,21 +111,21 @@ ol,ul{padding-left:1.2em;margin:16px 0 0;max-width:70ch}li{margin-bottom:12px}
 <article><div class="f" lang="pt-BR"><h4>Partidas</h4><div style="background:var(--y);border:2.5px solid var(--k);border-radius:14px;padding:14px;display:grid;gap:8px"><b style="font-size:20px">Monopoly</b><span>Ana, Bruno e Carla</span><small style="color:var(--k)">Pausada há 11 dias. É a vez de Ana.</small><div class="go" style="margin:0">Continuar a partida</div></div><div class="alt" style="text-align:left">Ver pausas anteriores</div><div class="go" style="background:#fff;color:var(--k);border:2px solid var(--k)">Pausar outra partida</div></div>
 <h3>Home, with a paused game</h3><p>The most recent game is on top with one clear action. Older pauses of the same game stay available.</p></article>
 
-<article><div class="f" lang="pt-BR"><h4>Partidas</h4><div style="border:2.5px dashed var(--k);border-radius:14px;padding:14px;display:grid;gap:10px"><b style="font-size:20px">Você parou no meio</b><div data-tray="12"></div><span>Os peões e os títulos já estão guardados. Faltam as casas e o dinheiro.</span><div class="go" style="margin:0">Terminar de guardar</div></div></div>
+<article><div class="f" lang="pt-BR"><h4>Partidas</h4><div style="border:2.5px dashed var(--k);border-radius:14px;padding:14px;display:grid;gap:10px"><b style="font-size:20px">Você parou no meio</b><div data-tray="123"></div><span>Os peões, os títulos e as casas já estão guardados. Falta o dinheiro.</span><div class="go" style="margin:0">Terminar de guardar</div></div></div>
 <h3>Interrupted halfway</h3><p>If the phone locks or the app closes, the box shows what is already saved and you carry on from there.</p></article>
 
-<article><div class="f" lang="pt-BR"><div data-tray="1"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana: os títulos mudaram?</h4><small>Estes eram os da última pausa.</small><div class="deeds" data-deeds="ana"></div><div class="go">Está igual</div><div class="alt" style="padding:4px">Mudou</div></div>
-<h3>Pausing the same game again</h3><p>Players, deeds and houses start as they were last time, so you only mark changes. Pawns and money are always asked again.</p></article>
+<article><div class="f" lang="pt-BR"><div data-tray="1"></div><h4>O que mudou?</h4><small>O tabuleiro está como na última pausa.</small><div data-map="props"></div><div data-strip="25,24,23,22"></div><div class="go">Está tudo certo</div></div>
+<h3>Pausing the same game again</h3><p>Players, properties, houses and mortgages start as they were last time, so you only tap what changed. Pawns and money are always asked again.</p></article>
 </div></div></section>
 
 <section class="band" style="padding-top:0"><div class="in"><h2>Resuming</h2><div class="board">
 <article><div class="f" lang="pt-BR"><div data-tray="1234"></div><h4>Abra a caixa</h4><p>Faz 11 dias. Vocês pararam na vez de Ana.</p><svg viewBox="0 0 260 170" aria-hidden="true"><path d="M30 80h200v74H30zM30 80 10 40h200l20 40" fill="none" stroke="#161618" stroke-width="3" stroke-linejoin="round"/><path d="M80 80v74M130 80v74M180 80v74" stroke="#161618" stroke-width="2"/></svg><small>Separe o tabuleiro, as casas, os peões, os títulos e o dinheiro.</small><div class="go">Montar a mesa</div></div>
 <h3>Open the box</h3><p>The same box as before, now full. It empties as the table fills up.</p></article>
 
-<article><div class="f" lang="pt-BR"><div data-tray="24"></div><h4>Monte o tabuleiro</h4><div data-map></div><div class="row" style="min-height:40px;padding:6px 10px"><span class="ph" style="width:24px;height:24px;border:0;background:#e5862b"></span><span>Ruas laranja</span><span>2, 2 e 1 casas</span></div><div class="row" style="min-height:40px;padding:6px 10px"><span>Peões</span><span>Ana, Bruno, Carla</span></div><div class="go">Está montado</div></div>
-<h3>Set up the board</h3><p>One picture to copy: houses and pawns where they were. Tap a mark to enlarge it and read the square’s name.</p></article>
+<article><div class="f" lang="pt-BR"><div data-tray="1234"></div><h4>Monte o tabuleiro</h4><div data-map="all"></div><div data-strip="19,18,17,16" data-pawns="18"></div><small>Toque no tabuleiro para ver de perto.</small><div class="go">Está montado</div></div>
+<h3>Set up the board</h3><p>One picture to copy: houses and pawns where they were. On the small board pawns are round badges, because at real size they would be too small to recognise.</p></article>
 
-<article><div class="f" lang="pt-BR"><div data-tray="24"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana, pegue 1.375</h4><div class="notes" data-give></div><b>E estes títulos</b><div class="deeds" data-deeds="give"></div><small>Listrado: hipotecado. Deixe virado para baixo.</small><div class="go">Peguei tudo</div></div>
+<article><div class="f" lang="pt-BR"><div data-tray="24"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana, pegue 1.375</h4><div class="notes" data-give></div><b>E estes títulos</b><div class="titles" data-titles="19,18,16,39,5"></div><small>Com o carimbo: deixe virado para baixo.</small><div class="go">Peguei tudo</div></div>
 <h3>Each player collects</h3><p>The banker can read it aloud, or the phone goes round the table. The app works out which notes make up the total.</p><p class="play">Each player confirms their own share.</p></article>
 
 <article><div class="f" lang="pt-BR" style="background:var(--y)"><svg viewBox="0 0 280 220" aria-hidden="true"><path d="M140 20 50 76M140 20l90 56" stroke="#161618" stroke-width="3" fill="none"/><circle cx="140" cy="18" r="6" fill="#d92d20"/><rect x="16" y="74" width="248" height="112" rx="10" fill="#fff" stroke="#161618" stroke-width="4"/><text x="140" y="154" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58" fill="#161618">VOLTAMOS</text></svg><h4 style="text-align:center">É a vez de Ana</h4><p style="text-align:center">Depois: Bruno, Carla.</p><div class="go">Começar</div><div class="alt">Conferir a mesa</div></div>
@@ -114,29 +135,61 @@ ol,ul{padding-left:1.2em;margin:16px 0 0;max-width:70ch}li{margin-bottom:12px}
 <section class="band ask"><div class="in"><h2>What I need from you</h2><ol>
 <li><b>Does money collect in the middle of the board</b> (Estacionamento Livre) when you play? If so, we need one more count.</li>
 <li><b>Who holds the phone?</b> I assumed one person asks and taps while the others tidy up, with the phone passed round only if you want.</li>
+<li><b>Does tapping on the board feel right on your phones?</b> Try <a href="#live" style="color:inherit">the working screen</a>. It shows about three squares at a time. If that means too much swiping, I can show a whole side at once, but the street names would lie on their side.</li>
 <li><b>Do you like the “Já volto” sign</b> as the way a pause ends and a game restarts? If so, I’d like you to letter it by hand on paper, and we’ll use your version.</li>
 <li><b>Try it at the table.</b> Next time you play, clear up in this order with the storyboard open and time it. The goal is under three minutes. Note anything that felt slow or out of order.</li>
 </ol></div></section>
 
 <script>{
-const $=(s,f)=>document.querySelectorAll(s).forEach(f);
+const $=(s,f)=>document.querySelectorAll(s).forEach(f),A='../../assets/monopoly/';
 $('[data-tray]',e=>e.outerHTML=`<div class="tray" aria-label="Caixa">${['Peões','Títulos','Casas','Dinheiro'].map((t,i)=>`<span class="${e.dataset.tray.includes(i+1)?'in1':''}">${t}</span>`).join('')}</div>`);
-const G=[['#8a5a3b',2],['#8fd0ee',3],['#d9529b',3],['#e5862b',3],['#d92d20',3],['#f2d21b',3],['#2c9a55',3],['#1d4fa8',2],['#161618',4],['#9a9ba1',2]];
-const own={'3-0':1,'3-1':1,'3-2':1,'7-1':1,'8-0':2};
-$('[data-deeds]',e=>e.innerHTML=G.map(([c,n],g)=>{const give=e.dataset.deeds=='give',r=[...Array(n)].map((_,i)=>[own[g+'-'+i],i]).filter(([o])=>!give||o);return r.length?`<div>${r.map(([o])=>`<span class="d ${o?'on':''} ${o==2?'flip':''}" style="--c:${c}">${o==2?'virado':o&&!give?'✓':''}</span>`).join('')}</div>`:''}).join(''));
-$('[data-build]',e=>e.innerHTML=[2,2,1].map((n,i)=>`<div class="row" style="border-left:9px solid #e5862b"><span>Rua ${i+1}<br><small>${n} casa${n>1?'s':''}</small></span><span class="step"><b>−</b>${n}<b>+</b></span></div>`).join(''));
 const N=[[500,2],[100,3],[50,1],[20,1],[10,0],[5,1],[1,0]];
-const note=([v,q])=>`<div class="n">${v}${q?`<i>${q}×</i>`:''}</div>`;
+const note=([v,q])=>`<div class="n"><img src="${A}note-${v}.webp" alt="Nota de ${v}">${q?`<b>${q}×</b>`:''}</div>`;
 $('[data-notes]',e=>e.innerHTML=N.map(note).join(''));$('[data-give]',e=>e.innerHTML=N.filter(n=>n[1]).map(note).join(''));
-// board: 40 squares clockwise from the bottom-right corner
-const C={1:0,3:0,6:1,8:1,9:1,11:2,13:2,14:2,16:3,18:3,19:3,21:4,23:4,24:4,26:5,27:5,29:5,31:6,32:6,34:6,37:7,39:7};
-const cell=i=>{const s=i/10|0,k=i%10,a=26+18*9,p=[a+0-(k?26-26+18*k:0),a+0];const c=k==0,w=c||s%2?26:18,h=c||s%2==0?26:18,o=k?26+18*(9-k):0;
- return s==0?{x:c?188:o,y:188,w,h}:s==1?{x:0,y:c?188:o,w,h}:s==2?{x:c?0:26+18*(k-1),y:0,w,h}:{x:188,y:c?0:26+18*(k-1),w,h}};
-const strip=(q,i)=>{const s=i/10|0;return s==0?[q.x,q.y,q.w,6]:s==1?[q.x+20,q.y,6,q.h]:s==2?[q.x,q.y+20,q.w,6]:[q.x,q.y,6,q.h]};
-const R=(x,y,w,h,f,s='#161618')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${s}"/>`;
-const all=()=>[...Array(40)].map((_,i)=>{const q=cell(i);return R(q.x,q.y,q.w,q.h,'#fff')+(i in C?R(...strip(q,i),G[C[i]][0]):'')}).join('');
-$('[data-map]',e=>{const pawn=(i,t)=>{const q=cell(i);return `<circle cx="${q.x+q.w/2}" cy="${q.y+q.h/2}" r="9" fill="#ffcf24" stroke="#161618" stroke-width="1.5"/><text x="${q.x+q.w/2}" y="${q.y+q.h/2+4}" text-anchor="middle" font-size="12" font-weight="700">${t}</text>`};
- const h=[[16,2],[18,2],[19,1]].map(([i,n])=>{const q=cell(i);return `<text x="33" y="${q.y+14}" font-size="13" font-weight="700">${'⌂'.repeat(n)}</text>`}).join('');
- e.innerHTML=`<svg viewBox="-1 -1 216 216" style="max-width:236px" role="img" aria-label="Tabuleiro com casas e peões">${all()}${h}${pawn(18,'A')}${pawn(24,'B')}${pawn(35,'C')}</svg>`});
-$('[data-side]',e=>e.innerHTML=`<svg viewBox="-2 -2 218 218" style="max-width:150px" role="img" aria-label="Tabuleiro com o lado esquerdo escolhido">${all()}<rect x="-1" y="25" width="28" height="190" fill="#ffcf24" fill-opacity=".45" stroke="#161618" stroke-width="3"/></svg>`);
+
+// The 40 squares in playing order. [name, group]; no group means nobody can own it.
+const Q=[['Ponto de Partida'],['Avenida Sumaré','brown'],['Cofre'],['Praça da Sé','brown'],['Imposto de Renda'],['Estação Maracanã','station'],['Rua 25 de Março','light'],['Sorte'],['Avenida São João','light'],['Avenida Paulista','light'],['Prisão'],['Avenida Vieira Souto','pink'],['Companhia Elétrica','utility'],['Niterói','pink'],['Avenida Atlântica','pink'],['Estação Carioca','station'],['Av. Pres. Juscelino Kubitschek','orange'],['Cofre'],['Av. Eng. Luís Carlos Berrini','orange'],['Av. Brigadeiro Faria Lima','orange'],['Estacionamento'],['Ipanema','red'],['Sorte'],['Leblon','red'],['Copacabana','red'],['Estação Consolação','station'],['Avenida Cidade Jardim','yellow'],['Pacaembu','yellow'],['Companhia de Água','utility'],['Ibirapuera','yellow'],['Vá para a Prisão'],['Barra da Tijuca','green'],['Jardim Botânico','green'],['Cofre'],['Lagoa Rodrigo de Freitas','green'],['Estação República','station'],['Sorte'],['Avenida Morumbi','blue'],['Taxa de Riqueza'],['Rua Oscar Freire','blue']];
+const P=[['Ana','cat','#6b35d9',18],['Bruno','dog','#00796f',24],['Carla','penguin','#161618',36]];
+const HGT={cat:1.9,dog:1.5,penguin:2.2};
+const sample=()=>{const g={};for(const i of [16,18,19,39,5])g[i]={o:0,b:0,m:false};for(const i of [1,3,6,12,15,21,23])g[i]={o:1,b:0,m:false};for(const i of [11,13,26,27,31,35])g[i]={o:2,b:0,m:false};g[16].b=g[18].b=2;g[19].b=1;g[5].m=g[23].m=true;return g};
+// Board geometry as fractions of its side: corner size and square width.
+const c=.1333,u=.08148,at=i=>{const k=i%10;return k?[c+u*(9-k),u]:[1-c,c]};
+const box=i=>{const s=i/10|0,[a,w]=at(i);return [[a,1-c,w,c],[0,a,c,w],[1-a-w,0,w,c],[1-c,1-a-w,c,w]][s]};
+const HOUSE=`<svg viewBox="0 0 20 17" aria-hidden="true"><path d="M3 8h14v9H3z" fill="#1f7d42"/><path d="M0 9 10 0l10 9z" fill="#3aa05c" stroke="#155c2f"/></svg>`,HOTEL=`<svg viewBox="0 0 34 19" style="width:34px" aria-hidden="true"><path d="M3 9h28v10H3z" fill="#b01c2a"/><path d="M0 10 8 0h18l8 10z" fill="#de2634" stroke="#7c0f1a"/></svg>`;
+const square=(i,g,pawns,S)=>{const q=g[i],[a,w]=at(i),here=P.filter(p=>p[3]==i&&pawns);
+ return `<button class="sq ${q?.m?'mort':''}" data-i="${i}" style="width:calc(var(--s)*${w})" aria-label="${Q[i][0]}${q?', '+P[q.o][0]:''}${q?.m?', hipoteca':''}${q?.b?', '+(q.b>4?'hotel':q.b+' casas'):''}"><span class="pic"><i style="left:calc(var(--s)*${-a});bottom:0;transform:rotate(${[0,-90,180,90][i/10|0]}deg)"></i>${q?.b?`<span class="hs">${q.b>4?HOTEL:HOUSE.repeat(q.b)}</span>`:''}${q?.m?'<span class="stamp">HIPOTECA</span>':''}${here.map(p=>`<img class="pawn" src="${A}pawn-${p[1]}.webp" alt="" style="height:calc(var(--s)*${HGT[p[1]]/51})">`).join('')}</span>${q&&S?`<span class="own" style="background:${P[q.o][2]}">${P[q.o][0]}</span>`:''}</button>`};
+const map=(g,{pawns=[],see=[],houses=true}={})=>{const r=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${t}/>`;let o='';
+ for(const i in g){const [x,y,w,h]=box(i).map(v=>v*216),q=g[i],s=i/10|0,f=`fill="${P[q.o][2]}"`;
+  o+=[r(x+1,y+h+1,w-2,6,f),r(x-7,y+1,6,h-2,f),r(x+1,y-7,w-2,6,f),r(x+w+1,y+1,6,h-2,f)][s];
+  if(q.m)o+=r(x,y,w,h,'fill="#000" fill-opacity=".5"')+`<path d="M${x+2} ${y+h-2}L${x+w-2} ${y+2}" stroke="#fff" stroke-width="6"/><path d="M${x+2} ${y+h-2}L${x+w-2} ${y+2}" stroke="#d2190c" stroke-width="3.5"/>`;
+  if(q.b&&houses){const [cx,cy]=[[x+w/2,y+3],[x+w-3,y+h/2],[x+w/2,y+h-3],[x+3,y+h/2]][s];o+=`<circle cx="${cx}" cy="${cy}" r="6" fill="${q.b>4?'#de2634':'#1f7d42'}" stroke="#fff"/><text x="${cx}" y="${cy+3.6}" font-size="10" font-weight="700" text-anchor="middle" fill="#fff">${q.b>4?'H':q.b}</text>`}}
+ for(const i of see){const [x,y,w,h]=box(i).map(v=>v*216);o+=r(x,y,w,h,'fill="#ffcf24" fill-opacity=".35" stroke="#161618" stroke-width="2"')}
+ for(const n of pawns){const p=P[n],[x,y,w,h]=box(p[3]).map(v=>v*216);o+=`<circle cx="${x+w/2}" cy="${y+h/2}" r="14" fill="#fff" stroke="${p[2]}" stroke-width="3"/><image href="${A}pawn-${p[1]}.webp" x="${x+w/2-10}" y="${y+h/2-10}" width="20" height="20"/>`}
+ return `<svg viewBox="0 0 216 216" role="img" aria-label="Tabuleiro inteiro">${o}</svg>`};
+const who=(on,tag)=>P.map((p,n)=>`<${tag} data-p="${n}" class="${n==on?'on':''}" style="--p:${p[2]}"><img src="${A}pawn-${p[1]}.webp" alt="">${p[0]}</${tag}>`).join('');
+const still=sample();
+$('[data-strip]',e=>{const l=e.dataset.strip.split(',').map(Number);e.className='strip fix';e.style.setProperty('--s','1240px');e.inert=true;e.innerHTML=l.map(i=>square(i,e.closest('.f').querySelector('[data-map=pawn]')?{}:still,e.dataset.pawns,1)).join('');e.scrollLeft=l[0]%10?20:80;
+ const m=e.closest('.f').querySelector('[data-map]');if(m)m.dataset.see=l.slice(0,-1).join()});
+$('[data-map]',e=>{const k=e.dataset.map;e.className='map';e.innerHTML=map(k=='pawn'?{}:still,{pawns:k=='all'?[0,1,2]:k=='pawn'?[0]:[],see:(e.dataset.see||'').split(',').filter(Boolean).map(Number)})});
+$('[data-who]',e=>{e.className='who';e.innerHTML=who(+e.dataset.who,'span')});
+$('[data-titles]',e=>{e.inert=true;e.innerHTML=e.dataset.titles.split(',').map(i=>square(+i,still,0,0)).join('')});
+
+// The working property screen
+$('[data-live]',e=>{let g=sample(),me=0,open=null;const order=[...Array(40)].map((_,n)=>(50-n)%40);
+ e.innerHTML=`<div class="tray" aria-label="Caixa"><span class="in1">Peões</span><span>Títulos</span><span>Casas</span><span>Dinheiro</span></div><div class="line" style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h4></h4><small aria-live="polite"></small></div><div class="map" style="cursor:pointer"></div><div class="strip" style="--s:1240px"></div><div class="who"></div><a class="go" href="#money" style="text-decoration:none">Guardei títulos e casas</a><div class="slot"></div>`;
+ const [h,m,st,w,info,slot]=['h4','.map','.strip','.who','small','.slot'].map(q=>e.querySelector(q));
+ const seen=()=>[...st.children].filter(b=>{const x=b.offsetLeft-st.offsetLeft-st.scrollLeft;return x+b.offsetWidth/2>0&&x+b.offsetWidth/2<st.clientWidth}).map(b=>+b.dataset.i);
+ const small=()=>m.innerHTML=map(g,{see:seen()});
+ const whole=i=>{const k=Q[i][1];return !['station','utility'].includes(k)&&Q.every((q,j)=>q[1]!=k||g[j]?.o===g[i].o&&!g[j].m)};
+ const draw=()=>{const n=P[me][0],mine=Object.values(g).filter(q=>q.o==me);h.textContent=`O que é de ${n}?`;const x=st.scrollLeft;st.innerHTML=order.map(i=>square(i,g,0,1)).join('');st.scrollLeft=x;w.innerHTML=who(me,'button');small();
+  const b=mine.reduce((t,q)=>t+(q.b>4?0:q.b),0),ht=mine.filter(q=>q.b>4).length;info.textContent=`${mine.length} título${mine.length==1?'':'s'}`+(b?`, ${b} casa${b>1?'s':''}`:'')+(ht?`, ${ht} ${ht>1?'hotéis':'hotel'}`:'');
+  if(open==null){slot.innerHTML='';return}
+  const q=g[open];slot.innerHTML=`<div class="sheet over"><h4>${Q[open][0]}</h4>${whole(open)?`<div class="line"><b>${q.b>4?'Hotel':q.b==1?'1 casa':q.b+' casas'}</b><span class="step"><button data-a="less" aria-label="Menos"><b>−</b></button>${q.b>4?'H':q.b}<button data-a="more" aria-label="Mais"><b>+</b></button></span></div>`:['station','utility'].includes(Q[open][1])?'':'<small>As casas aparecem quando o grupo está completo e sem hipoteca.</small>'}<div class="two"><button class="opt hip ${q.m?'on':''}" data-a="mort" aria-pressed="${q.m}">${q.m?'Hipotecado':'Hipotecar'}</button><button class="opt" data-a="drop">Não é de ${n}</button></div><button class="go" data-a="ok">Pronto</button></div>`};
+ const jump=i=>{const b=st.querySelector(`[data-i="${i}"]`);st.scrollTo({left:b.offsetLeft-st.offsetLeft-(st.clientWidth-b.offsetWidth)/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+ st.onscroll=()=>requestAnimationFrame(small);
+ st.onclick=v=>{const b=v.target.closest('.sq');if(!b)return;const i=+b.dataset.i;if(!Q[i][1])return;if(g[i]?.o===me)open=i;else g[i]={o:me,b:0,m:g[i]?.m||false};draw();if(open!=null)slot.querySelector('button').focus({preventScroll:true})};
+ w.onclick=v=>{const b=v.target.closest('[data-p]');if(b){me=+b.dataset.p;draw()}};
+ m.onclick=v=>{const r=m.getBoundingClientRect(),x=(v.clientX-r.left)/r.width,y=(v.clientY-r.top)/r.height;let best=0,d=9;for(let i=0;i<40;i++){const [a,b,p,q]=box(i),t=Math.hypot(a+p/2-x,b+q/2-y);if(t<d){d=t;best=i}}jump(best)};
+ slot.onclick=v=>{const a=v.target.closest('[data-a]')?.dataset.a,q=g[open];if(!a)return;if(a=='less')q.b=Math.max(0,q.b-1);if(a=='more')q.b=Math.min(5,q.b+1);if(a=='mort'){q.m=!q.m;if(q.m)q.b=0}if(a=='drop'){delete g[open];open=null}if(a=='ok')open=null;draw();if(open!=null)slot.querySelector(`[data-a="${a}"]`)?.focus({preventScroll:true})};
+ draw();const b=st.querySelector('[data-i="18"]');st.scrollLeft=b.offsetLeft-st.offsetLeft-(st.clientWidth-b.offsetWidth)/2;small()});
 }</script></body></html>
