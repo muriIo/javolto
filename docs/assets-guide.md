@@ -19,7 +19,7 @@ Only the pawns need scanning. The rest is simple enough to build from measuremen
 | 5 | Title deeds | Not needed: the board has every name, colour and price | – |
 | 6 | Player avatars | Stay flat | Drawings, below |
 | 7 | Sounds: banknotes, a pawn landing, dice, the box closing | – | 2–3 recordings of each, below |
-| 8 | App icon | – | Later, once the look is settled |
+| 8 | App icon | Stays flat. `public/icon-*.png` is a **stand-in** drawn in code | Letter the “Já volto” sign by hand with a thick marker on white paper, and photograph it from above. It replaces the icon and the sign in the app |
 
 ## What we have now
 

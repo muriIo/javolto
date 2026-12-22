@@ -9,6 +9,23 @@ A mobile-first web app that saves a physical board game so it can be set up agai
 - `docs/storyboard/index.html`: the pause and resume screens. Open it in a browser.
 - `docs/assets-guide.md`: artwork and sound.
 
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Runs the app while developing |
+| `pnpm check` | Lint, types, and engine, storage and pack tests |
+| `pnpm test:mutation` | Mutation tests; fails if any mutant survives. About 20 seconds |
+| `pnpm test:app` | Whole-app test in Playwright's Chromium |
+| `pnpm test:app:windows` | The same test from WSL, in the Chrome installed on Windows. Use this on Murilo's computer |
+
+## Where things are
+
+- `src/engine/`: the pack format (`pack.ts`) and the rules that read it (`game.ts`). No React, browser or game names.
+- `src/games/`: one data file per game, plus the pack check.
+- `src/storage/`: saves, drafts and the backup file.
+- `src/ui/`: thin screens. Words that belong to one game go in its pack, not here.
+
 ## Rules
 
 - **Language:** everything the user sees in the app is PT-BR. Code, comments and docs are in English.
