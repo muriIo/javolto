@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Já Volto storyboard</title>
+<meta name="claude:search" content="A storyboard of rough phone wireframes for Já Volto, an app that saves a physical board game and helps set it up again. It shows each screen for pausing and resuming a Monopoly game, with notes on what happens, and ends with open questions. Yellow shop-sign opening, white phone frames. Also: wireframes, user flow, screen flow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161618);--ink:light-dark(#161618,#f4f4f2);--soft:light-dark(#55565c,#b6b7bd);--y:#ffcf24;--r:#d92d20;--k:#161618}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f h4{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(32px,4.5vw,42px)}h3{font-size:23px;margin:16px 0 4px}
+p{margin:0 0 10px;max-width:66ch}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.hero{background:var(--y);color:var(--k)}.hero .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:center}
+.hero p{font-size:18px;margin-top:14px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:44px 32px;margin-top:28px}
+article p{font-size:16px}article .play{border-top:2px solid var(--y);padding-top:8px}
+/* phone frames: always light, like paper */
+.f{color-scheme:light;background:#fff;color:var(--k);border:3px solid var(--k);border-radius:30px;padding:18px 16px 16px;width:100%;max-width:320px;height:650px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.35;overflow:hidden;box-shadow:0 0 0 1px light-dark(transparent,#77787e)}
+.f h4{font-size:27px}.f p{margin:0}.f small{font-size:13px;color:#55565c}
+.f .go{margin-top:auto;background:var(--k);color:#fff;border-radius:14px;padding:14px;text-align:center;font-weight:600;font-size:17px}
+.f .go+.alt,.alt{text-align:center;padding:9px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;align-items:center;gap:10px;border:1.5px solid #c9cad0;border-radius:12px;padding:9px 10px;min-height:46px}.row>:last-child:not(.ph+*){margin-left:auto;text-align:right}
+.row.on{border:2.5px solid var(--k);background:#fff6d2}
+.ph{flex:none;width:34px;height:34px;border:1.5px dashed #77787e;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:600}
+.tray,.tabs{flex:none}.tray{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--k);border-radius:8px;overflow:hidden;font-size:13px;text-align:center}
+.tray span{padding:7px 0;border-left:1.5px solid var(--k)}.tray span:first-child{border:0}.tray .in1{background:var(--y);font-weight:600}
+.tabs{display:flex;gap:6px}.tabs span{flex:1;text-align:center;padding:9px 0;border:1.5px solid #c9cad0;border-radius:99px}.tabs .on{background:var(--k);color:#fff;border-color:var(--k);font-weight:600}
+.deeds{display:grid;gap:4px}.deeds div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.d{height:28px;border:1.5px solid #c9cad0;border-top:7px solid var(--c);border-radius:4px;font-size:13px;line-height:18px;text-align:center;color:#55565c}
+.d.on{background:var(--y);border-color:var(--k);border-top-color:var(--c);color:var(--k);font-weight:600}.d.flip{background:repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)}.d.gone{opacity:.28}
+.step{display:flex;gap:14px;align-items:center;font-weight:600}.step b{width:34px;height:34px;border:2px solid var(--k);border-radius:50%;display:grid;place-items:center;font-size:20px}
+.notes{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.n{border:2px solid var(--k);border-radius:6px;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-weight:600;font-size:18px}.n i{font-style:normal;font-size:14px;background:var(--y);border-radius:99px;padding:1px 9px}
+.big{font:700 52px/1 "Barlow Condensed",sans-serif;text-align:center}
+.f svg{display:block;width:100%;height:auto;margin:auto}.sheet{margin:auto -16px -16px;border-top:3px solid var(--k);border-radius:22px 22px 0 0;padding:20px 16px 16px;background:#fff;display:grid;gap:12px}.dim{opacity:.25;display:grid;gap:10px}
+ol,ul{padding-left:1.2em;margin:16px 0 0;max-width:70ch}li{margin-bottom:12px}
+.ask{background:var(--y);color:var(--k)}
+</style></head><body>
+
+<header class="band hero"><div class="in"><div>
+<h1>Pack the box, and the game saves itself</h1>
+<p>The screens follow the order you clear the table. Each step ends with one thing going back into the box, so nobody fills in a form and then tidies up. Resuming does the same in reverse.</p>
+<p>These are rough wireframes to test the flow. They don’t show the final look. The game shown is made up, and labels such as “Nome da rua” stand in for names we still need from your photos.</p>
+</div>
+<svg viewBox="0 0 420 260" role="img" aria-label="A shop-door sign reading Já volto, hanging from a hook"><path d="M210 22 70 98M210 22l140 76" stroke="#161618" stroke-width="4" fill="none"/><circle cx="210" cy="20" r="9" fill="#d92d20"/><rect x="38" y="104" width="352" height="142" rx="14" fill="#161618" opacity=".22"/><rect x="30" y="94" width="352" height="142" rx="14" fill="#fff" stroke="#161618" stroke-width="5"/><circle cx="70" cy="110" r="5"/><circle cx="350" cy="110" r="5"/><text x="206" y="196" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="92" fill="#d92d20">JÁ VOLTO</text></svg>
+</div></header>
+
+<section class="band"><div class="in"><h2>First time</h2><div class="board" id="first">
+
+<article><div class="f" lang="pt-BR"><h4>Coloque o Já Volto na tela de início</h4><p>Assim suas partidas ficam guardadas neste celular.</p>
+<div class="row"><span class="ph">1</span><span>Toque em Compartilhar</span></div><div class="row"><span class="ph">2</span><span>Escolha “Adicionar à Tela de Início”</span></div><div class="row"><span class="ph">3</span><span>Abra pelo ícone novo</span></div><small style="margin-top:auto">Se você só usar o navegador, o iPhone pode apagar as partidas.</small></div>
+<h3>Install before saving</h3><p>Shown when the app is opened in the browser. Saving is only offered from the installed app, because Safari can delete data from an ordinary tab.</p></article>
+
+<article><div class="f" lang="pt-BR"><h4>Nenhuma partida pausada</h4><p>Quando precisar parar um jogo, a gente guarda tudo junto com a caixa.</p><svg viewBox="0 0 260 170" aria-hidden="true"><path d="M30 70h200v80H30zM30 70l24-34h152l24 34" fill="none" stroke="#161618" stroke-width="3" stroke-linejoin="round"/><path d="M97 70v80M163 70v80" stroke="#161618" stroke-width="2"/></svg><div class="go">Pausar uma partida</div></div>
+<h3>Empty home</h3><p>One button. With only Monopoly available, the app skips choosing a game.</p></article>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2>Pausing</h2><div class="board">
+
+<article><div class="f" lang="pt-BR"><div data-tray=""></div><h4>Quem está jogando?</h4><small>Coloque na ordem das jogadas. Toque em quem joga agora.</small>
+<div class="row on"><span class="ph">peão</span><b>Ana</b><span>É a vez</span></div><div class="row"><span class="ph">peão</span><b>Bruno</b><span>≡</span></div><div class="row"><span class="ph">peão</span><b>Carla</b><span>≡</span></div><div class="row"><span class="ph">+</span><span>Adicionar jogador</span></div><div class="go">Continuar</div></div>
+<h3>Who, in what order, whose turn</h3><p>Asked first, because whose turn it was is the first thing people forget. Names are remembered for next time. The wording never depends on a player’s gender.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray=""></div><h4>Ana: onde está o peão?</h4><small>Toque num lado do tabuleiro, depois na casa.</small><div data-side></div>
+<div class="row" style="min-height:40px;padding:5px 10px"><span class="ph" style="width:26px;height:26px;border:0;background:#e5862b"></span><span>Nome da rua</span><span></span></div><div class="row on" style="min-height:40px;padding:5px 10px"><span class="ph" style="width:26px;height:26px;border:0;background:#e5862b"></span><b>Nome da rua</b><span>Ana</span></div><div class="row" style="min-height:40px;padding:5px 10px"><span class="ph" style="width:26px;height:26px">?</span><span>Sorte</span><span></span></div>
+<div class="go">Próximo: Bruno</div></div>
+<h3>Pawns</h3><p>Two taps per player. Forty tiny squares would be too small to hit, so you pick a side first. Choosing the prison square asks one more thing: “Na prisão ou só de visita?”</p><p class="play">After the last player: “Guarde os peões.” The pawns drop into their part of the box, with sound.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray="1"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana: quais títulos?</h4><small>Toque para marcar. Toque de novo para virar: hipotecado.</small><div class="deeds" data-deeds="ana"></div><div class="row" style="min-height:40px;padding:5px 10px"><span>Saia da prisão</span><span>0</span></div><div class="go">Próximo: Bruno</div></div>
+<h3>Title deeds</h3><p>One player at a time taps everything they hold. Tapping again flips the deed, as you do on the table. Deeds already taken fade for the next player.</p><p class="play">Completing a colour lights up the whole row.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray="12"></div><h4>Ana: o que construiu?</h4><small>Só aparecem os grupos completos.</small><div style="display:grid;gap:9px" data-build></div><div class="go">Guardei as casas</div></div>
+<h3>Houses and hotels</h3><p>Only complete colour groups appear, since nobody can build elsewhere. If there are none, the step is skipped. After four houses, + becomes a hotel.</p><p class="play">Small houses pop up on the street as you tap. Afterwards, fold the board away.</p></article>
+
+<article><div class="f" lang="pt-BR"><div class="dim"><div data-tray="12"></div><h4>Ana: o que construiu?</h4><div data-build style="display:grid;gap:9px"></div></div><div class="sheet"><h4>São 33 casas, mas a caixa tem 32</h4><p>Quer dar mais uma olhada?</p><div class="go" style="margin:0">Conferir</div><div class="alt" style="padding:4px">Está certo assim</div></div></div>
+<h3>When the numbers don’t add up</h3><p>The app asks, but never blocks. You might use pieces from another box, or your own rules.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray="123"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana: conte o dinheiro</h4><div class="big">1.375</div><div class="notes" data-notes></div><div style="display:flex;justify-content:space-between"><span class="alt">Desfazer</span><span class="alt">Digitar o total</span></div><div class="go">Próximo: Bruno</div></div>
+<h3>Money</h3><p>Tap a note each time you put one down. Anyone who has already counted can type the total. Only the total is saved.</p><p class="play">Each note lands on the pile with a paper sound, and the total rolls up.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray="1234"></div><h4>Tudo na caixa?</h4><div class="row on"><b>Ana</b><span>1.375<br><small>5 títulos, 5 casas</small></span></div><div class="row"><b>Bruno</b><span>640<br><small>7 títulos, Saia da prisão</small></span></div><div class="row"><b>Carla</b><span>905<br><small>6 títulos</small></span></div><small>Prenda os montes de Sorte e Cofre com um elástico.</small><div class="go">Fechar a caixa</div></div>
+<h3>One last look</h3><p>Everything on one screen. Tap a player to fix something. The pause becomes final here, but every earlier tap was already kept as a draft.</p><p class="play">The lid closes with a thud.</p></article>
+
+<article><div class="f" lang="pt-BR" style="background:var(--y)"><svg viewBox="0 0 280 220" aria-hidden="true"><path d="M140 20 50 76M140 20l90 56" stroke="#161618" stroke-width="3" fill="none"/><circle cx="140" cy="18" r="6" fill="#d92d20"/><rect x="16" y="74" width="248" height="112" rx="10" fill="#fff" stroke="#161618" stroke-width="4"/><text x="140" y="154" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="66" fill="#d92d20">JÁ VOLTO</text></svg><p style="text-align:center"><b>Monopoly pausado</b><br>Terça, 22 de dezembro<br>Na volta, é a vez de Ana.</p><div class="go">Pronto</div><div class="alt">Guardar uma cópia</div></div>
+<h3>The sign</h3><p>The sign flips to “Já volto”, like the one on a shop door. “Guardar uma cópia” makes the backup file.</p><p class="play">This is the reward: a clear end to the night, with the game waiting for you.</p></article>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2>In between</h2><div class="board">
+<article><div class="f" lang="pt-BR"><h4>Partidas</h4><div style="background:var(--y);border:2.5px solid var(--k);border-radius:14px;padding:14px;display:grid;gap:8px"><b style="font-size:20px">Monopoly</b><span>Ana, Bruno e Carla</span><small style="color:var(--k)">Pausada há 11 dias. É a vez de Ana.</small><div class="go" style="margin:0">Continuar a partida</div></div><div class="alt" style="text-align:left">Ver pausas anteriores</div><div class="go" style="background:#fff;color:var(--k);border:2px solid var(--k)">Pausar outra partida</div></div>
+<h3>Home, with a paused game</h3><p>The most recent game is on top with one clear action. Older pauses of the same game stay available.</p></article>
+
+<article><div class="f" lang="pt-BR"><h4>Partidas</h4><div style="border:2.5px dashed var(--k);border-radius:14px;padding:14px;display:grid;gap:10px"><b style="font-size:20px">Você parou no meio</b><div data-tray="12"></div><span>Os peões e os títulos já estão guardados. Faltam as casas e o dinheiro.</span><div class="go" style="margin:0">Terminar de guardar</div></div></div>
+<h3>Interrupted halfway</h3><p>If the phone locks or the app closes, the box shows what is already saved and you carry on from there.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray="1"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana: os títulos mudaram?</h4><small>Estes eram os da última pausa.</small><div class="deeds" data-deeds="ana"></div><div class="go">Está igual</div><div class="alt" style="padding:4px">Mudou</div></div>
+<h3>Pausing the same game again</h3><p>Players, deeds and houses start as they were last time, so you only mark changes. Pawns and money are always asked again.</p></article>
+</div></div></section>
+
+<section class="band" style="padding-top:0"><div class="in"><h2>Resuming</h2><div class="board">
+<article><div class="f" lang="pt-BR"><div data-tray="1234"></div><h4>Abra a caixa</h4><p>Faz 11 dias. Vocês pararam na vez de Ana.</p><svg viewBox="0 0 260 170" aria-hidden="true"><path d="M30 80h200v74H30zM30 80 10 40h200l20 40" fill="none" stroke="#161618" stroke-width="3" stroke-linejoin="round"/><path d="M80 80v74M130 80v74M180 80v74" stroke="#161618" stroke-width="2"/></svg><small>Separe o tabuleiro, as casas, os peões, os títulos e o dinheiro.</small><div class="go">Montar a mesa</div></div>
+<h3>Open the box</h3><p>The same box as before, now full. It empties as the table fills up.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray="24"></div><h4>Monte o tabuleiro</h4><div data-map></div><div class="row" style="min-height:40px;padding:6px 10px"><span class="ph" style="width:24px;height:24px;border:0;background:#e5862b"></span><span>Ruas laranja</span><span>2, 2 e 1 casas</span></div><div class="row" style="min-height:40px;padding:6px 10px"><span>Peões</span><span>Ana, Bruno, Carla</span></div><div class="go">Está montado</div></div>
+<h3>Set up the board</h3><p>One picture to copy: houses and pawns where they were. Tap a mark to enlarge it and read the square’s name.</p></article>
+
+<article><div class="f" lang="pt-BR"><div data-tray="24"></div><div class="tabs"><span class="on">Ana</span><span>Bruno</span><span>Carla</span></div><h4>Ana, pegue 1.375</h4><div class="notes" data-give></div><b>E estes títulos</b><div class="deeds" data-deeds="give"></div><small>Listrado: hipotecado. Deixe virado para baixo.</small><div class="go">Peguei tudo</div></div>
+<h3>Each player collects</h3><p>The banker can read it aloud, or the phone goes round the table. The app works out which notes make up the total.</p><p class="play">Each player confirms their own share.</p></article>
+
+<article><div class="f" lang="pt-BR" style="background:var(--y)"><svg viewBox="0 0 280 220" aria-hidden="true"><path d="M140 20 50 76M140 20l90 56" stroke="#161618" stroke-width="3" fill="none"/><circle cx="140" cy="18" r="6" fill="#d92d20"/><rect x="16" y="74" width="248" height="112" rx="10" fill="#fff" stroke="#161618" stroke-width="4"/><text x="140" y="154" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="58" fill="#161618">VOLTAMOS</text></svg><h4 style="text-align:center">É a vez de Ana</h4><p style="text-align:center">Depois: Bruno, Carla.</p><div class="go">Começar</div><div class="alt">Conferir a mesa</div></div>
+<h3>The sign flips back</h3><p>It says whose turn it is, then gets out of the way. The saved pause stays in the history.</p></article>
+</div></div></section>
+
+<section class="band ask"><div class="in"><h2>What I need from you</h2><ol>
+<li><b>Does money collect in the middle of the board</b> (Estacionamento Livre) when you play? If so, we need one more count.</li>
+<li><b>Who holds the phone?</b> I assumed one person asks and taps while the others tidy up, with the phone passed round only if you want.</li>
+<li><b>Do you like the “Já volto” sign</b> as the way a pause ends and a game restarts? If so, I’d like you to letter it by hand on paper, and we’ll use your version.</li>
+<li><b>Try it at the table.</b> Next time you play, clear up in this order with the storyboard open and time it. The goal is under three minutes. Note anything that felt slow or out of order.</li>
+</ol></div></section>
+
+<script>{
+const $=(s,f)=>document.querySelectorAll(s).forEach(f);
+$('[data-tray]',e=>e.outerHTML=`<div class="tray" aria-label="Caixa">${['Peões','Títulos','Casas','Dinheiro'].map((t,i)=>`<span class="${e.dataset.tray.includes(i+1)?'in1':''}">${t}</span>`).join('')}</div>`);
+const G=[['#8a5a3b',2],['#8fd0ee',3],['#d9529b',3],['#e5862b',3],['#d92d20',3],['#f2d21b',3],['#2c9a55',3],['#1d4fa8',2],['#161618',4],['#9a9ba1',2]];
+const own={'3-0':1,'3-1':1,'3-2':1,'7-1':1,'8-0':2};
+$('[data-deeds]',e=>e.innerHTML=G.map(([c,n],g)=>{const give=e.dataset.deeds=='give',r=[...Array(n)].map((_,i)=>[own[g+'-'+i],i]).filter(([o])=>!give||o);return r.length?`<div>${r.map(([o])=>`<span class="d ${o?'on':''} ${o==2?'flip':''}" style="--c:${c}">${o==2?'virado':o&&!give?'✓':''}</span>`).join('')}</div>`:''}).join(''));
+$('[data-build]',e=>e.innerHTML=[2,2,1].map((n,i)=>`<div class="row" style="border-left:9px solid #e5862b"><span>Rua ${i+1}<br><small>${n} casa${n>1?'s':''}</small></span><span class="step"><b>−</b>${n}<b>+</b></span></div>`).join(''));
+const N=[[500,2],[100,3],[50,1],[20,1],[10,0],[5,1],[1,0]];
+const note=([v,q])=>`<div class="n">${v}${q?`<i>${q}×</i>`:''}</div>`;
+$('[data-notes]',e=>e.innerHTML=N.map(note).join(''));$('[data-give]',e=>e.innerHTML=N.filter(n=>n[1]).map(note).join(''));
+// board: 40 squares clockwise from the bottom-right corner
+const C={1:0,3:0,6:1,8:1,9:1,11:2,13:2,14:2,16:3,18:3,19:3,21:4,23:4,24:4,26:5,27:5,29:5,31:6,32:6,34:6,37:7,39:7};
+const cell=i=>{const s=i/10|0,k=i%10,a=26+18*9,p=[a+0-(k?26-26+18*k:0),a+0];const c=k==0,w=c||s%2?26:18,h=c||s%2==0?26:18,o=k?26+18*(9-k):0;
+ return s==0?{x:c?188:o,y:188,w,h}:s==1?{x:0,y:c?188:o,w,h}:s==2?{x:c?0:26+18*(k-1),y:0,w,h}:{x:188,y:c?0:26+18*(k-1),w,h}};
+const strip=(q,i)=>{const s=i/10|0;return s==0?[q.x,q.y,q.w,6]:s==1?[q.x+20,q.y,6,q.h]:s==2?[q.x,q.y+20,q.w,6]:[q.x,q.y,6,q.h]};
+const R=(x,y,w,h,f,s='#161618')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${s}"/>`;
+const all=()=>[...Array(40)].map((_,i)=>{const q=cell(i);return R(q.x,q.y,q.w,q.h,'#fff')+(i in C?R(...strip(q,i),G[C[i]][0]):'')}).join('');
+$('[data-map]',e=>{const pawn=(i,t)=>{const q=cell(i);return `<circle cx="${q.x+q.w/2}" cy="${q.y+q.h/2}" r="9" fill="#ffcf24" stroke="#161618" stroke-width="1.5"/><text x="${q.x+q.w/2}" y="${q.y+q.h/2+4}" text-anchor="middle" font-size="12" font-weight="700">${t}</text>`};
+ const h=[[16,2],[18,2],[19,1]].map(([i,n])=>{const q=cell(i);return `<text x="33" y="${q.y+14}" font-size="13" font-weight="700">${'⌂'.repeat(n)}</text>`}).join('');
+ e.innerHTML=`<svg viewBox="-1 -1 216 216" style="max-width:236px" role="img" aria-label="Tabuleiro com casas e peões">${all()}${h}${pawn(18,'A')}${pawn(24,'B')}${pawn(35,'C')}</svg>`});
+$('[data-side]',e=>e.innerHTML=`<svg viewBox="-2 -2 218 218" style="max-width:150px" role="img" aria-label="Tabuleiro com o lado esquerdo escolhido">${all()}<rect x="-1" y="25" width="28" height="190" fill="#ffcf24" fill-opacity=".45" stroke="#161618" stroke-width="3"/></svg>`);
+}</script></body></html>

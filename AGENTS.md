@@ -6,6 +6,7 @@ A mobile-first web app that saves a physical board game so it can be set up agai
 
 - `docs/adr/`: decisions. They win over every other document. Follow accepted ones. For a `proposed` one, get the user's approval before building on it.
 - `docs/research/`: background. Parts are superseded, as noted at the top of each file.
+- `docs/storyboard/index.html`: the pause and resume screens. Open it in a browser.
 - `docs/assets-guide.md`: artwork and sound.
 
 ## Rules

@@ -82,7 +82,7 @@ export const monopoly = {
     { id: 'street-01', kind: 'street', label: '…', group: 'brown' },
     { id: 'jail-free-1', kind: 'card', label: 'Saia da prisão' },
   ],
-  steps: ['money', 'items', 'square', 'turn'],
+  steps: ['square', 'items', 'building', 'money'], // the order you clear the table
 } satisfies GamePack
 ```
 
