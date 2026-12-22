@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { type GameState, newGame } from '../engine/game.ts'
+import { type GameState, isStepDone, newGame } from '../engine/game.ts'
 import type { GamePack } from '../engine/pack.ts'
 import { findGame, games } from '../games/index.ts'
 import type { Draft, Pause } from '../storage/store.ts'
@@ -14,10 +14,11 @@ import { howLongAgo, list } from './when.ts'
 const nameOf = (state: GameState, id: string) => state.players.find((player) => player.id === id)?.name
 
 /** The box as it is halfway through a pause. */
-export const trayFor = (pack: GamePack, step: number) =>
-  pack.steps.flatMap((done, index) =>
-    done.clears.map(({ label }) => ({ label, full: index + 1 < step, step: index + 1 })),
-  )
+export const trayFor = (pack: GamePack, draft: Draft, last?: GameState) =>
+  pack.steps.flatMap((step, index) => {
+    const full = isStepDone(pack, draft.state, index, draft.confirmed ?? [], last)
+    return step.clears.map(({ label }) => ({ label, full, step: index + 1 }))
+  })
 
 export function Home({ store }: { store: Store }) {
   const load = useCallback(async () => ({ paused: await store.games(), drafts: await store.drafts() }), [store])
@@ -59,11 +60,12 @@ export function Home({ store }: { store: Store }) {
       )}
       {drafts.map((draft) => {
         const pack = findGame(draft.pack)
+        const last = paused.find((pause) => pause.gameId === draft.gameId)?.state
         return (
           pack && (
             <section className="card halfway" key={draft.gameId}>
               <h2>Você parou no meio</h2>
-              <Tray parts={trayFor(pack, draft.step)} />
+              <Tray parts={trayFor(pack, draft, last)} />
               <button type="button" className="main" onClick={() => go('pausar', draft.gameId, draft.step)}>
                 Terminar de guardar
               </button>

@@ -18,7 +18,10 @@ export interface Draft {
   id: string
   gameId: string
   pack: string
+  /** The screen to come back to: 0 is the players, then the pack's steps. */
   step: number
+  /** The pack's steps whose button was pressed, counting from 0. Drafts from older versions don't have it. */
+  confirmed?: number[]
   state: GameState
 }
 

@@ -22,27 +22,41 @@ export function Problem({ children }: { children: ReactNode }) {
 }
 
 /** The box, filling up as the table is cleared. */
+/** The top of each step: back, and the box with what is in it. */
 export function Tray({
   parts,
   onOpen,
+  onBack,
 }: {
-  parts: { label: string; full: boolean; step?: number }[]
-  onOpen?: (step: number) => void
+  parts: { label: string; full: boolean; current?: boolean; step?: number }[]
+  onOpen?: ((step: number) => void) | undefined
+  onBack?: () => void
 }) {
   return (
-    <nav className="tray" aria-label="Caixa">
-      {parts.map(({ label, full, step }) => (
-        <button
-          type="button"
-          key={label}
-          className={full ? 'full' : ''}
-          disabled={!full || !onOpen}
-          onClick={() => onOpen?.(step ?? 0)}
-        >
-          {label}
+    <div className="top">
+      {onBack && (
+        <button type="button" className="back" aria-label="Voltar" onClick={onBack}>
+          ←
         </button>
-      ))}
-    </nav>
+      )}
+      {parts.length > 0 && (
+        <nav className="tray" aria-label="Caixa">
+          {parts.map(({ label, full, current, step }) => (
+            <button
+              type="button"
+              key={label}
+              className={full ? 'full' : ''}
+              aria-label={full ? `${label}, na caixa` : label}
+              aria-current={current ? 'step' : undefined}
+              disabled={!onOpen}
+              onClick={() => onOpen?.(step ?? 0)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+      )}
+    </div>
   )
 }
 

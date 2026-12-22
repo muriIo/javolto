@@ -12,6 +12,7 @@ import {
   type Seat,
   setItem,
   setPlayers,
+  stepAfter,
   type Warning,
   warnings,
 } from '../engine/game.ts'
@@ -69,7 +70,7 @@ export function PauseGame({ store, gameId, step }: { store: Store; gameId: strin
     if (latest.current) save({ ...latest.current, state: edit(latest.current.state) })
   }
   const open = (to: number) => {
-    if (latest.current) save({ ...latest.current, step: Math.max(to, latest.current.step) })
+    if (latest.current) save({ ...latest.current, step: to })
     go('pausar', gameId, to)
     window.scrollTo(0, 0)
   }
@@ -77,7 +78,13 @@ export function PauseGame({ store, gameId, step }: { store: Store; gameId: strin
   const pack = findGame(draft?.pack)
   if (!draft || !pack) return error ? <Problem>{error}</Problem> : null
 
-  const shared = { pack, state: draft.state, last, change, next: () => open(step + 1) }
+  const confirm = () => {
+    const now = latest.current ?? draft
+    const confirmed = [...new Set([...(now.confirmed ?? []), ...(step > 0 ? [step - 1] : [])])]
+    save({ ...now, confirmed })
+    open(stepAfter(pack, now.state, step - 1, confirmed, last) + 1)
+  }
+  const shared = { pack, state: draft.state, last, change, next: confirm }
   const current = pack.steps[step - 1]
   const finish = async () => {
     try {
@@ -89,7 +96,11 @@ export function PauseGame({ store, gameId, step }: { store: Store; gameId: strin
   }
   return (
     <main className="screen">
-      <Tray parts={trayFor(pack, draft.step)} onOpen={(to) => go('pausar', gameId, to)} />
+      <Tray
+        parts={trayFor(pack, draft, last).map((part) => ({ ...part, current: part.step === step }))}
+        onOpen={draft.state.players.every((player) => player.name.trim()) ? open : undefined}
+        onBack={() => (step > 0 ? open(step - 1) : goInstead())}
+      />
       {error && <Problem>{error}</Problem>}
       {step === 0 && <Players {...shared} />}
       {current?.type === 'place' && <Place {...shared} step={current} />}
@@ -233,13 +244,25 @@ const isAsLastTime = (last: GameState | undefined, player: Player, attribute: st
   return before !== undefined && before === player.attributes[attribute]
 }
 
+/** Opens at the player's pawn, then stays put while its square is being chosen. */
+function PawnBoard({
+  openAt,
+  ...board
+}: {
+  pack: GamePack
+  state: GameState
+  openAt: number
+  onPick: (index: number) => void
+}) {
+  const [start] = useState(openAt)
+  return <Board {...board} showPawns start={start} />
+}
+
 function Place({ pack, state, last, change, next, step }: StepProps & { step: Step & { type: 'place' } }) {
   const { player, following, pick, forward } = useEachPlayer(state, next)
   const [splitting, setSplitting] = useState<number>()
   const placed = player.attributes[step.attribute]
-  // Opens where the pawn was last time, and stays put while this player's square is being chosen.
-  const lastPlace = last?.players.find((other) => other.id === player.id)?.attributes[step.attribute]
-  const start = pack.board.squares.findIndex((square) => square.spots.some((spot) => spot === lastPlace))
+  const placedAt = pack.board.squares.findIndex((square) => square.spots.some((spot) => spot === placed))
   const put = (spot: string) => {
     change((now) => answer(now, player.id, step.attribute, spot))
     setSplitting(undefined)
@@ -263,7 +286,7 @@ function Place({ pack, state, last, change, next, step }: StepProps & { step: St
           {isAsLastTime(last, player, step.attribute) && ', como na última pausa'}
         </p>
       </header>
-      <Board pack={pack} state={state} showPawns start={Math.max(start, 0)} onPick={tap} />
+      <PawnBoard key={player.id} pack={pack} state={state} openAt={Math.max(placedAt, 0)} onPick={tap} />
       <PlayerTabs pack={pack} players={state.players} current={player.id} onPick={pick} />
       <div className="bottom">
         <button type="button" className="main" onClick={forward}>

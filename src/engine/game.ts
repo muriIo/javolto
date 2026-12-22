@@ -166,6 +166,39 @@ export function warnings(pack: GamePack, state: GameState, last?: GameState): Wa
   ]
 }
 
+/**
+ * Whether everything a step asks for is there. `confirmed` lists the steps whose button was pressed.
+ * Without it, answers still equal to the last pause don't count, and items never do: there may be more to mark.
+ */
+export function isStepDone(
+  pack: GamePack,
+  state: GameState,
+  index: number,
+  confirmed: number[],
+  last?: GameState,
+): boolean {
+  const step = pack.steps[index]
+  const pressed = confirmed.includes(index)
+  if (!step || step.type === 'items') return pressed
+  return !warnings(pack, state, pressed ? undefined : last).some(
+    (warning) => 'attribute' in warning && warning.attribute === step.attribute,
+  )
+}
+
+/** Where to go after a step: the next one still missing, then any skipped before it, then past the end. */
+export function stepAfter(
+  pack: GamePack,
+  state: GameState,
+  index: number,
+  confirmed: number[],
+  last?: GameState,
+): number {
+  const missing = [...pack.steps.keys()].filter(
+    (step) => !confirmed.includes(step) && !isStepDone(pack, state, step, confirmed, last),
+  )
+  return missing.find((step) => step > index) ?? missing[0] ?? pack.steps.length
+}
+
 export function itemsOf(pack: GamePack, state: GameState, player: string): Item[] {
   return pack.items.filter((item) => state.items[item.id]?.owner === player)
 }

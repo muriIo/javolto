@@ -223,6 +223,50 @@ describe('things worth a second look before closing the box', () => {
   })
 })
 
+describe('pausing in any order', () => {
+  const [pawns, deeds, cash, lastLook] = [0, 1, 2, 3] as const
+  const two = () => engine.newGame([ana, bruno])
+  const both = (state: GameState, id: string, value: string | number) =>
+    engine.answer(engine.answer(state, 'ana', id, value), 'bruno', id, value)
+  const done = (state: GameState, confirmed: number[] = [], last?: GameState) =>
+    monopoly.steps.map((_, step) => engine.isStepDone(monopoly, state, step, confirmed, last))
+
+  it('has a step done once every player has answered it, without pressing its button', () => {
+    expect(done(engine.answer(two(), 'ana', 'money', 90))).toEqual([false, false, false])
+    expect(done(both(two(), 'money', 90))).toEqual([false, false, true])
+  })
+
+  it('does not take a step as done while someone has no answer, even after its button', () => {
+    expect(done(engine.answer(two(), 'ana', 'square', 'go'), [pawns])).toEqual([false, false, false])
+  })
+
+  it('needs the button for properties, since there may always be more to mark', () => {
+    const state = give(two(), 'ana', 'leblon')
+    expect(done(state)).toEqual([false, false, false])
+    expect(done(state, [deeds])).toEqual([false, true, false])
+  })
+
+  it('does not take answers left from the last pause as done until the button says they still hold', () => {
+    const last = both(both(two(), 'square', 'go'), 'money', 90)
+    const state = both(last, 'square', 'leblon')
+    expect(done(state, [], last)).toEqual([true, false, false])
+    expect(done(state, [cash], last)).toEqual([true, false, true])
+  })
+
+  it('goes on to the next step still missing, then back to the ones skipped, then to the last look', () => {
+    const after = (step: number, state: GameState, confirmed: number[]) =>
+      engine.stepAfter(monopoly, state, step, confirmed)
+    expect(after(-1, two(), [])).toBe(pawns)
+    expect(after(pawns, two(), [pawns])).toBe(deeds)
+    expect(after(pawns, two(), [])).toBe(deeds)
+    expect(after(deeds, two(), [deeds])).toBe(cash)
+    expect(after(pawns, two(), [pawns, deeds])).toBe(cash)
+    expect(after(cash, two(), [cash])).toBe(pawns)
+    expect(after(cash, both(two(), 'square', 'go'), [cash])).toBe(deeds)
+    expect(after(pawns, two(), [pawns, deeds, cash])).toBe(lastLook)
+  })
+})
+
 describe('what each player has, in a few words', () => {
   it('counts deeds of every kind together, then houses and hotels', () => {
     let state = give(table(), 'ana', ...orange, 'maracana', 'agua', 'jail-free-chest')

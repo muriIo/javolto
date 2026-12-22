@@ -43,6 +43,9 @@ test('a game paused tonight can be set up again later, with no internet', async 
   await expect(later.getByRole('img', { name: 'Prisão, peão de Bruno' })).toBeAttached()
 
   await later.getByRole('button', { name: 'Está montado' }).click()
+  await later.getByRole('button', { name: 'Voltar' }).click()
+  await expect(later.getByRole('heading', { name: 'Monte o tabuleiro' })).toBeVisible()
+  await later.getByRole('button', { name: 'Está montado' }).click()
   await expect(later.getByRole('heading', { name: 'Ana, pegue 600' })).toBeVisible()
   await expect(later.getByRole('img', { name: '1 de 500' })).toBeVisible()
   await later.getByRole('button', { name: /Agora: Bruno/ }).click()

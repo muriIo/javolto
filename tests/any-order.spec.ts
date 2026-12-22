@@ -1,0 +1,33 @@
+import { expect, test } from './browser.ts'
+
+test('the box can be packed in any order, going back when needed', async ({ page }) => {
+  const tap = (name: string) => page.getByRole('button', { name, exact: true }).click()
+  const seeing = (title: string) => expect(page.getByRole('heading', { name: title })).toBeVisible()
+  await page.goto('/')
+  await tap('Pausar uma partida')
+  await expect(page.getByRole('button', { name: 'Dinheiro', exact: true })).toBeDisabled()
+  await page.getByPlaceholder('Nome').first().fill('Ana')
+  await page.getByPlaceholder('Nome').last().fill('Bruno')
+
+  await tap('Dinheiro')
+  await tap('Nota de 500')
+  await tap('Próximo: Bruno')
+  await tap('Nota de 100')
+  await tap('Guardei o dinheiro')
+
+  await seeing('Ana: onde está o peão?')
+  await tap('Voltar')
+  await seeing('Quem está jogando?')
+  await tap('Voltar')
+  await tap('Terminar de guardar')
+  await tap('Peões')
+  await tap('Leblon')
+  await tap('Próximo: Bruno')
+  await tap('Ipanema')
+  await tap('Casas')
+  await expect(page.getByRole('button', { name: 'Peões, na caixa' })).toBeVisible()
+  await tap('Guardei títulos e casas')
+  await seeing('Tudo na caixa?')
+  await tap('Voltar')
+  await seeing('Ana: conte o dinheiro')
+})

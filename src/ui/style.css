@@ -175,8 +175,21 @@ small {
 }
 
 /* The box filling up */
-.tray {
+.top {
   flex: none;
+  display: flex;
+  align-self: stretch;
+  gap: 6px;
+}
+.back {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  margin-left: -10px;
+  font-size: 24px;
+}
+.tray {
+  flex: 1;
   display: flex;
   border: 2px solid var(--ink);
   border-radius: 9px;
@@ -184,7 +197,7 @@ small {
 }
 .tray button {
   flex: 1;
-  min-height: 38px;
+  min-height: 44px;
   font-size: 14px;
   border-left: 1.5px solid var(--ink);
   background: linear-gradient(var(--sign), var(--sign)) bottom / 100% 0 no-repeat;
@@ -192,6 +205,10 @@ small {
 }
 .tray button:first-child {
   border: 0;
+}
+.tray [aria-current] {
+  font-weight: 700;
+  box-shadow: inset 0 -5px var(--ink);
 }
 .tray .full {
   background-size: 100% 100%;

@@ -64,16 +64,18 @@ export function ResumeGame({ store, pauseId, step }: { store: Store; pauseId: st
   const { pause, pack, failed } = usePause(store, pauseId)
   if (failed) return <Problem>{LOAD_FAILED}</Problem>
   if (!pause || !pack) return null
-  const next = () => {
-    go('voltar', pauseId, step + 1)
+  const open = (to: number) => {
+    go('voltar', pauseId, to)
     window.scrollTo(0, 0)
   }
+  const next = () => open(step + 1)
+  const back = () => (step > 0 ? open(step - 1) : goInstead())
   const note = pause.state.note && <p className="reminder">{pause.state.note}</p>
 
   if (step === 0) {
     return (
       <main className="screen">
-        <Tray parts={emptying(pack, step)} />
+        <Tray parts={emptying(pack, step)} onBack={back} />
         <h1>Abra a caixa</h1>
         <p>
           Pausada {howLongAgo(pause.savedAt)}, na vez de {turnOf(pause)}.
@@ -96,7 +98,7 @@ export function ResumeGame({ store, pauseId, step }: { store: Store; pauseId: st
     )
     return (
       <main className="screen">
-        <Tray parts={emptying(pack, step)} />
+        <Tray parts={emptying(pack, step)} onBack={back} />
         <h1>Monte o tabuleiro</h1>
         <Board pack={pack} state={pause.state} showItems showPawns start={Math.max(start, 0)} />
         <p className="soft">Deslize pela borda e coloque peões e construções onde estavam.</p>
@@ -108,13 +110,14 @@ export function ResumeGame({ store, pauseId, step }: { store: Store; pauseId: st
       </main>
     )
   }
-  if (step === 2) return <Collect pack={pack} pause={pause} next={next} />
+  if (step === 2) return <Collect {...{ pack, pause, next, back }} />
 
   const { players, turn } = pause.state
   const from = players.findIndex((player) => player.id === turn)
   const after = [...players.slice(from + 1), ...players.slice(0, from)].map((player) => player.name)
   return (
     <main className="screen shop">
+      <Tray parts={[]} onBack={back} />
       <Sign text="VOLTAMOS" colour="#161618" />
       <h1>É a vez de {turnOf(pause)}</h1>
       <p>Depois: {after.join(', ')}.</p>
@@ -131,7 +134,7 @@ export function ResumeGame({ store, pauseId, step }: { store: Store; pauseId: st
   )
 }
 
-function Collect({ pack, pause, next }: { pack: GamePack; pause: Pause; next: () => void }) {
+function Collect({ pack, pause, next, back }: { pack: GamePack; pause: Pause; next: () => void; back: () => void }) {
   const { state } = pause
   const [ready, setReady] = useState<string[]>([])
   const [id, setId] = useState(state.players[0]?.id ?? '')
@@ -147,7 +150,7 @@ function Collect({ pack, pause, next }: { pack: GamePack; pause: Pause; next: ()
   const stamped = items.some((item) => marksOf(pack, state, item).stamp)
   return (
     <main className="screen">
-      <Tray parts={emptying(pack, 2)} />
+      <Tray parts={emptying(pack, 2)} onBack={back} />
       <PlayerTabs pack={pack} players={state.players} current={id} onPick={setId} />
       {pack.playerAttributes.map((attribute) => {
         if (attribute.type !== 'number') return null
